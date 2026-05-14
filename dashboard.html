@@ -1,0 +1,4690 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aris Dashboard</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233b82f6'/%3E%3Ctext x='50' y='68' font-size='55' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #fff;
+      --surface2: #f1f3f5;
+      --surface3: #e9ecef;
+      --border: #e5e7eb;
+      --border2: #d1d5db;
+      --t1: #111827;
+      --t2: #4b5563;
+      --t3: #9ca3af;
+      --accent: #185FA5;
+      --accent-bg: #e6f1fb;
+      --accent-t: #0c4a6e;
+      --pos: #15803d;
+      --pos-bg: #dcfce7;
+      --pos-t: #166534;
+      --neg: #dc2626;
+      --neg-bg: #fee2e2;
+      --neg-t: #991b1b;
+      --warn-bg: #fef9c3;
+      --warn-t: #854d0e;
+      --info-bg: #e0f2fe;
+      --info-t: #0c4a6e;
+      --g: #22c55e;
+      --amb: #f59e0b;
+      --gray-dot: #d1d5db;
+      --sh: 0 1px 3px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .04);
+    }
+
+    .dark {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #252836;
+      --surface3: #2d3148;
+      --border: #2d3148;
+      --border2: #3d4166;
+      --t1: #f1f5f9;
+      --t2: #94a3b8;
+      --t3: #475569;
+      --accent: #60a5fa;
+      --accent-bg: #1e3a5f;
+      --accent-t: #7dd3fc;
+      --pos: #4ade80;
+      --pos-bg: #14532d;
+      --pos-t: #86efac;
+      --neg: #f87171;
+      --neg-bg: #450a0a;
+      --neg-t: #fca5a5;
+      --warn-bg: #422006;
+      --warn-t: #fcd34d;
+      --info-bg: #0c2a4a;
+      --info-t: #7dd3fc;
+      --gray-dot: #374151;
+      --sh: 0 1px 3px rgba(0, 0, 0, .3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--t1);
+      min-height: 100vh
+    }
+
+    body.auth-lock .nav,
+    body.auth-lock .body {
+      display: none
+    }
+
+    body.auth-lock {
+      display: grid;
+      place-items: center;
+      padding: 18px
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    select {
+      font-family: inherit
+    }
+
+    a {
+      text-decoration: none
+    }
+
+    /* AUTH */
+    .auth-screen {
+      display: none;
+      width: 100%;
+      max-width: 420px
+    }
+
+    body.auth-lock .auth-screen {
+      display: block
+    }
+
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--sh);
+      overflow: hidden
+    }
+
+    .auth-head {
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .auth-logo {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.3px;
+      color: var(--t1);
+      margin-bottom: 6px
+    }
+
+    .auth-logo span {
+      color: var(--accent)
+    }
+
+    .auth-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--t1)
+    }
+
+    .auth-sub {
+      font-size: 12px;
+      color: var(--t3);
+      margin-top: 4px;
+      line-height: 1.5
+    }
+
+    .auth-body {
+      padding: 20px 24px 22px
+    }
+
+    .auth-error {
+      display: none;
+      background: var(--neg-bg);
+      color: var(--neg-t);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 12px
+    }
+
+    .auth-error.show {
+      display: block
+    }
+
+    .auth-demo {
+      margin-top: 14px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--t2);
+      line-height: 1.55
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--sh)
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.3px;
+      color: var(--t1)
+    }
+
+    .nav-logo span {
+      color: var(--accent)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2px;
+      margin-left: 20px
+    }
+
+    .nav-link {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--t2);
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all .15s
+    }
+
+    .nav-link:hover {
+      background: var(--surface2);
+      color: var(--t1)
+    }
+
+    .nav-link.active {
+      background: var(--accent-bg);
+      color: var(--accent)
+    }
+
+    .nav-r {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .sol-chip {
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      color: var(--t1)
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--t2);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--g);
+      animation: pulse 1.5s infinite;
+      flex-shrink: 0
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .35
+      }
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
+      color: var(--t2);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      transition: all .15s
+    }
+
+    .icon-btn:hover {
+      background: var(--surface2)
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border)
+    }
+
+    /* LAYOUT */
+    .body {
+      display: flex;
+      min-height: calc(100vh - 48px)
+    }
+
+    .sidebar {
+      width: 200px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 12px 0;
+      flex-shrink: 0;
+      overflow-y: auto
+    }
+
+    .main {
+      flex: 1;
+      padding: 16px;
+      overflow: hidden;
+      min-width: 0
+    }
+
+    /* SIDEBAR */
+    .sb-sec {
+      margin-bottom: 16px
+    }
+
+    .sb-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--t3);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 0 14px;
+      margin-bottom: 4px
+    }
+
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: background .12s
+    }
+
+    .sb-item:hover {
+      background: var(--surface2)
+    }
+
+    .sb-item.active {
+      background: var(--accent-bg)
+    }
+
+    .sb-item.active .sb-name {
+      color: var(--accent);
+      font-weight: 500
+    }
+
+    .sb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .sb-name {
+      font-size: 12px;
+      color: var(--t2);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left
+    }
+
+    .sb-pnl {
+      font-size: 11px;
+      font-weight: 500;
+      flex-shrink: 0
+    }
+
+    .sb-sub {
+      font-size: 10px;
+      color: var(--t3);
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    /* PAGES */
+    .page {
+      display: none
+    }
+
+    .page.active {
+      display: block
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--sh)
+    }
+
+    .card-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--t1);
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center
+    }
+
+    .pill {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--t2);
+      cursor: pointer;
+      transition: all .12s
+    }
+
+    .pill:hover {
+      border-color: var(--border2)
+    }
+
+    .pill.on {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: transparent
+    }
+
+    /* STATS */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: var(--sh)
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      color: var(--t3);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 4px
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--t1)
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 3px
+    }
+
+    .stat-sel {
+      font-size: 11px;
+      color: var(--t2);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 4px;
+      margin-top: 5px;
+      cursor: pointer;
+      width: 100%
+    }
+
+    /* TABLE */
+    .tx-wrap {
+      overflow-x: auto;
+      max-height: 340px;
+      overflow-y: auto
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed
+    }
+
+    th {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--t3);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 1
+    }
+
+    th:last-child {
+      border-right: none
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+      overflow: hidden
+    }
+
+    td:last-child {
+      border-right: none
+    }
+
+    tr:last-child td {
+      border-bottom: none
+    }
+
+    tr:hover td {
+      background: var(--surface2)
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--t3);
+      display: block;
+      margin-top: 1px
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap
+    }
+
+    .tag-buy {
+      background: var(--pos-bg);
+      color: var(--pos-t)
+    }
+
+    .tag-sell {
+      background: var(--neg-bg);
+      color: var(--neg-t)
+    }
+
+    .tag-partial {
+      background: var(--warn-bg);
+      color: var(--warn-t)
+    }
+
+    .tag-more {
+      background: var(--info-bg);
+      color: var(--info-t)
+    }
+
+    .tlink {
+      color: var(--accent);
+      font-weight: 500
+    }
+
+    .pos {
+      color: var(--pos)
+    }
+
+    .neg {
+      color: var(--neg)
+    }
+
+    .muted {
+      color: var(--t3)
+    }
+
+    .convoy-hot {
+      background: var(--neg-bg);
+      color: var(--neg-t);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 3px
+    }
+
+    .convoy-mid {
+      background: var(--warn-bg);
+      color: var(--warn-t);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 3px
+    }
+
+    .token-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .token-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      flex-shrink: 0;
+      border: 1px solid var(--border)
+    }
+
+    .token-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .token-name {
+      font-weight: 600;
+      color: var(--t1);
+      font-size: 13px
+    }
+
+    .token-sub {
+      font-size: 11px;
+      color: var(--t3)
+    }
+
+    .pnl-bar {
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      border-radius: 2px;
+      margin-right: 8px;
+      vertical-align: middle
+    }
+
+    /* PAGINATION */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-top: 1px solid var(--border)
+    }
+
+    .pg-info {
+      font-size: 11px;
+      color: var(--t3)
+    }
+
+    .pg-btns {
+      display: flex;
+      gap: 3px
+    }
+
+    .pg-btn {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--t2);
+      cursor: pointer;
+      transition: all .12s
+    }
+
+    .pg-btn:hover:not(:disabled) {
+      background: var(--surface2)
+    }
+
+    .pg-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: transparent;
+      font-weight: 500
+    }
+
+    .pg-btn:disabled {
+      opacity: .4;
+      cursor: default
+    }
+
+    /* GRIDS */
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .three {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 12px
+    }
+
+    .four {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px
+    }
+
+    /* HEATMAP */
+    .heat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 12px
+    }
+
+    .heat-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      transition: border-color .15s
+    }
+
+    .heat-item:hover {
+      border-color: var(--border2)
+    }
+
+    .heat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px
+    }
+
+    .heat-name {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .heat-bar-bg {
+      height: 3px;
+      background: var(--surface2);
+      border-radius: 2px;
+      margin: 5px 0 4px
+    }
+
+    .heat-bar {
+      height: 3px;
+      border-radius: 2px
+    }
+
+    .heat-meta {
+      font-size: 10px;
+      color: var(--t3);
+      margin-top: 2px
+    }
+
+    .heat-who {
+      font-size: 11px;
+      color: var(--t2)
+    }
+
+    /* WALLET TRACKER */
+    .wrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .12s
+    }
+
+    .wrow:last-child {
+      border-bottom: none
+    }
+
+    .wrow:hover {
+      background: var(--surface2)
+    }
+
+    .wleft {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .wname {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--t1)
+    }
+
+    .wright {
+      text-align: right
+    }
+
+    .wr-pct {
+      font-size: 12px;
+      font-weight: 500
+    }
+
+    .wr-bar {
+      height: 3px;
+      background: var(--surface2);
+      border-radius: 2px;
+      width: 64px;
+      margin: 3px 0 2px;
+      margin-left: auto
+    }
+
+    .wr-fill {
+      height: 3px;
+      border-radius: 2px
+    }
+
+    .wr-sub {
+      font-size: 10px;
+      color: var(--t3)
+    }
+
+    /* PAGE-SPECIFIC */
+    .page-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px
+    }
+
+    .page-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--t1)
+    }
+
+    .page-sub {
+      font-size: 12px;
+      color: var(--t3);
+      margin-top: 2px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--t2);
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .btn:hover {
+      background: var(--surface2);
+      border-color: var(--border2)
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent)
+    }
+
+    .btn-primary:hover {
+      opacity: .9
+    }
+
+    .btn-danger {
+      background: var(--neg-bg);
+      color: var(--neg-t);
+      border-color: transparent
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 4px
+    }
+
+    .badge-green {
+      background: var(--pos-bg);
+      color: var(--pos-t)
+    }
+
+    .badge-red {
+      background: var(--neg-bg);
+      color: var(--neg-t)
+    }
+
+    .badge-blue {
+      background: var(--accent-bg);
+      color: var(--accent-t)
+    }
+
+    .badge-gray {
+      background: var(--surface2);
+      color: var(--t2)
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-t)
+    }
+
+    .input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--t1);
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color .15s
+    }
+
+    .input:focus {
+      border-color: var(--accent)
+    }
+
+    .select {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--t1);
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      cursor: pointer
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--t2);
+      margin-bottom: 4px;
+      display: block
+    }
+
+    .form-group {
+      margin-bottom: 10px
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--t3);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 10px
+    }
+
+    /* WALLET PAGE */
+    .wallet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--sh);
+      transition: border-color .15s
+    }
+
+    .wallet-card:hover {
+      border-color: var(--border2)
+    }
+
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px
+    }
+
+    .wc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px
+    }
+
+    .wc-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0
+    }
+
+    .wc-meta {
+      flex: 1;
+      margin-left: 10px
+    }
+
+    .wc-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--t1)
+    }
+
+    .wc-addr {
+      font-size: 10px;
+      color: var(--t3);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 1px
+    }
+
+    .wc-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .wc-stat {
+      background: var(--surface2);
+      border-radius: 6px;
+      padding: 6px 8px
+    }
+
+    .wc-sl {
+      font-size: 10px;
+      color: var(--t3);
+      margin-bottom: 2px
+    }
+
+    .wc-sv {
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .wc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border)
+    }
+
+    .activity-bar {
+      display: flex;
+      gap: 2px;
+      align-items: flex-end;
+      height: 28px
+    }
+
+    .ab {
+      width: 5px;
+      border-radius: 1px 1px 0 0;
+      flex-shrink: 0
+    }
+
+    /* ALERT PAGE */
+    .alert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      transition: background .12s;
+      cursor: pointer
+    }
+
+    .alert-item:last-child {
+      border-bottom: none
+    }
+
+    .alert-item:hover {
+      background: var(--surface2)
+    }
+
+    .alert-item.unread {
+      border-left: 3px solid var(--accent)
+    }
+
+    .alert-item.unread-buy {
+      border-left: 3px solid var(--pos)
+    }
+
+    .alert-item.unread-sell {
+      border-left: 3px solid var(--neg)
+    }
+
+    .alert-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    .al-main {
+      flex: 1;
+      min-width: 0
+    }
+
+    .al-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--t1);
+      margin-bottom: 2px
+    }
+
+    .al-sub {
+      font-size: 11px;
+      color: var(--t2);
+      line-height: 1.5
+    }
+
+    .al-time {
+      font-size: 10px;
+      color: var(--t3);
+      flex-shrink: 0;
+      margin-top: 2px
+    }
+
+    .alert-filters {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2)
+    }
+
+    /* SETTINGS */
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px
+    }
+
+    .settings-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 0;
+      box-shadow: var(--sh);
+      align-self: start
+    }
+
+    .sn-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--t2);
+      border-radius: 0;
+      transition: all .12s
+    }
+
+    .sn-item:hover {
+      background: var(--surface2);
+      color: var(--t1)
+    }
+
+    .sn-item.active {
+      background: var(--accent-bg);
+      color: var(--accent)
+    }
+
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: var(--sh)
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none
+    }
+
+    .toggle-info {}
+
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--t1)
+    }
+
+    .toggle-desc {
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 2px
+    }
+
+    .toggle {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--surface3);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .2s;
+      border: 1px solid var(--border)
+    }
+
+    .toggle input:checked+.toggle-slider {
+      background: var(--accent);
+      border-color: var(--accent)
+    }
+
+    .toggle-slider:before {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      bottom: 2px;
+      left: 2px;
+      transition: transform .2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .2)
+    }
+
+    .toggle input:checked+.toggle-slider:before {
+      transform: translateX(16px)
+    }
+
+    .threshold-row {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .threshold-row:last-child {
+      border-bottom: none
+    }
+
+    .thr-label {
+      font-size: 12px;
+      color: var(--t1)
+    }
+
+    .thr-sub {
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 2px
+    }
+
+    .sound-master {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .sound-master:last-child {
+      border-bottom: none
+    }
+
+    .sound-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px
+    }
+
+    .sound-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface)
+    }
+
+    .sound-row:hover {
+      border-color: var(--border2)
+    }
+
+    .sound-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .sound-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .sound-select {
+      min-width: 128px
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .range-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer
+    }
+
+    .api-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .api-status {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px
+    }
+
+    .api-status-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: var(--surface)
+    }
+
+    .api-status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px
+    }
+
+    .api-status-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--t1)
+    }
+
+    .api-hint {
+      font-size: 11px;
+      color: var(--t3);
+      line-height: 1.45
+    }
+
+    .settings-save-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px
+    }
+
+    .settings-msg {
+      font-size: 12px;
+      color: var(--t2)
+    }
+
+    @media (max-width:900px) {
+      .sound-master {
+        grid-template-columns: 1fr
+      }
+
+      .sound-row {
+        grid-template-columns: 34px 1fr
+      }
+
+      .sound-row .sound-select,
+      .sound-row .sound-actions {
+        grid-column: 2
+      }
+
+      .sound-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap
+      }
+
+      .api-grid,
+      .api-status {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* PORTFOLIO */
+    .pf-stat-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px
+    }
+
+    .pf-chart-placeholder {
+      height: 100px;
+      background: var(--surface2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--t3);
+      font-size: 12px;
+      margin: 12px
+    }
+
+    .sparkline {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 24px
+    }
+
+    .sp {
+      width: 5px;
+      border-radius: 1px 1px 0 0
+    }
+
+    /* ANALYZER */
+    .analyzer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px
+    }
+
+    .az-stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      padding: 4px
+    }
+
+    .az-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .az-stat-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0
+    }
+
+    .az-pnl-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 120px;
+      padding: 10px 0 30px 0;
+      margin-top: 10px;
+      justify-content: space-around;
+      position: relative
+    }
+
+    .az-bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      position: relative
+    }
+
+    .az-bar>div {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      color: var(--t3);
+      white-space: nowrap;
+      text-align: center
+    }
+
+    .az-dist-bar {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--surface2);
+      display: flex;
+      overflow: hidden;
+      margin-bottom: 16px
+    }
+
+    .az-dist-fill {
+      height: 100%
+    }
+
+    .az-dist-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 8px
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px
+    }
+
+    .tab-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--t3);
+      padding: 10px 4px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none
+    }
+
+    .tab-btn:hover {
+      color: var(--t1)
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent)
+    }
+
+    .az-search-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 12px;
+      width: 300px
+    }
+
+    .az-search-wrap input {
+      border: none;
+      background: transparent;
+      color: var(--t1);
+      padding: 8px;
+      outline: none;
+      width: 100%;
+      font-size: 13px
+    }
+
+    .az-search-wrap i {
+      color: var(--t3)
+    }
+
+    /* MOBILE RESPONSIVENESS */
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .nav {
+        flex-direction: column;
+        padding: 10px;
+        gap: 10px;
+        height: auto;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .nav-r {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .two,
+      .three,
+      .four,
+      .heat-grid,
+      .analyzer-grid,
+      .settings-layout,
+      .wallet-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-row,
+      .pf-stat-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .az-search-wrap {
+        width: 100%;
+      }
+
+      .card-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .page-hd {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .page-hd>div {
+        width: 100%;
+      }
+
+      .page-hd .btn,
+      .page-hd select {
+        flex: 1;
+      }
+
+      .tx-wrap {
+        max-height: 400px;
+      }
+
+      #az-content>div {
+        margin-bottom: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body class="auth-lock">
+
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-head">
+        <div class="auth-logo">Aris <span>Dashboard</span></div>
+        <div class="auth-title">Login dashboard monitoring</div>
+        <div class="auth-sub">Masuk dulu sebelum melihat data wallet, alert transaksi, dan konfigurasi monitoring.</div>
+      </div>
+      <form class="auth-body" id="login-form">
+        <div class="auth-error" id="login-error">Email atau password tidak sesuai.</div>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email</label>
+          <input class="input" id="login-email" type="email" value="admin@arisdashboard.local" autocomplete="username"
+            required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="input" id="login-password" type="password" value="aris123" autocomplete="current-password"
+            required>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;margin-top:6px">
+          <i class="ti ti-login" style="font-size:14px"></i> Masuk
+        </button>
+        <div class="auth-demo">
+          Demo login: <strong>admin@arisdashboard.local</strong><br>
+          Password: <strong>aris123</strong>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <div style="display:flex;align-items:center">
+      <div class="nav-logo">Aris <span>Dashboard</span></div>
+      <div class="nav-links">
+        <button class="nav-link active" onclick="nav('dashboard')"><i class="ti ti-layout-dashboard"
+            style="font-size:13px"></i> Dashboard</button>
+        <button class="nav-link" onclick="nav('wallets')"><i class="ti ti-wallet" style="font-size:13px"></i>
+          Wallets</button>
+        <button class="nav-link" onclick="nav('analyzer')"><i class="ti ti-search" style="font-size:13px"></i>
+          Analyzer</button>
+        <button class="nav-link" onclick="nav('portfolio')"><i class="ti ti-chart-bar" style="font-size:13px"></i>
+          Portfolio</button>
+        <button class="nav-link" onclick="nav('alerts')"><i class="ti ti-bell" style="font-size:13px"></i> Alerts <span
+            id="alert-badge"
+            style="background:var(--neg);color:#fff;font-size:9px;font-weight:600;padding:1px 5px;border-radius:10px;margin-left:2px">8</span></button>
+        <button class="nav-link" onclick="nav('settings')"><i class="ti ti-settings" style="font-size:13px"></i>
+          Settings</button>
+      </div>
+    </div>
+    <div class="nav-r">
+      <div class="sol-chip" id="sol-price-chip">SOL <span id="sol-price-val">$...</span> <span id="sol-price-change" class="pos" style="font-size:11px">...</span></div>
+      <div class="live-pill" id="live-status-pill">
+        <div class="dot"></div> Live · &lt;2s delay
+      </div>
+      <button class="icon-btn" onclick="toggleDark()"><i class="ti ti-moon" id="dm-icon" style="font-size:14px"></i>
+        <span id="dm-lbl" style="font-size:11px">Dark</span></button>
+      <button class="icon-btn" onclick="logout()" title="Logout"><i class="ti ti-logout" style="font-size:14px"></i>
+        <span style="font-size:11px">Logout</span></button>
+      <div class="avatar">YN</div>
+    </div>
+  </nav>
+
+  <div class="body">
+    <aside class="sidebar">
+      <div class="sb-sec">
+        <div class="sb-lbl">My wallet</div>
+        <div class="sb-item active">
+          <div class="sb-dot" style="background:var(--g)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name" style="color:var(--accent);font-weight:500">My Portfolio</div>
+            <div class="sb-sub" id="sidebar-my-wallet-addr">3HxK…7mQp</div>
+          </div>
+          <span class="sb-pnl pos">+$214</span>
+        </div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lbl">KOL (8)</div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--g)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">ansem.sol</div>
+            <div class="sb-sub">30s lalu</div>
+          </div>
+          <span class="sb-pnl pos">+78%</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--g)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">AlphaDegen</div>
+            <div class="sb-sub">2m lalu</div>
+          </div>
+          <span class="sb-pnl pos">+41%</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--amb)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">SolWhale_X</div>
+            <div class="sb-sub">18m lalu</div>
+          </div>
+          <span class="sb-pnl pos">+12%</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--gray-dot)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">CryptoKing99</div>
+            <div class="sb-sub">1j lalu</div>
+          </div>
+          <span class="sb-pnl neg">-5%</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--g)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">GemFinder_K</div>
+            <div class="sb-sub">4m lalu</div>
+          </div>
+          <span class="sb-pnl pos">+33%</span>
+        </div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lbl">Top traders (14)</div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--g)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">Trader_0x91</div>
+            <div class="sb-sub">5m lalu</div>
+          </div>
+          <span class="sb-pnl pos">+128%</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--g)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">Sol_Sniper_7</div>
+            <div class="sb-sub">8m lalu</div>
+          </div>
+          <span class="sb-pnl pos">+96%</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--amb)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">MoonBag Pro</div>
+            <div class="sb-sub">22m lalu</div>
+          </div>
+          <span class="sb-pnl pos">+67%</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--amb)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">DeFi_Hunter</div>
+            <div class="sb-sub">35m lalu</div>
+          </div>
+          <span class="sb-pnl pos">+23%</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:var(--gray-dot)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">NightOwl_X</div>
+            <div class="sb-sub">2j lalu</div>
+          </div>
+          <span class="sb-pnl neg">-11%</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div class="page active" id="page-dashboard">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-lbl">Realized PNL</div>
+            <div class="stat-val pos">+$2,841</div>
+            <select class="stat-sel">
+              <option>1 day</option>
+              <option>7 day</option>
+              <option selected>30 day</option>
+            </select>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">Win rate</div>
+            <div class="stat-val">67%</div>
+            <div class="stat-sub">34W / 17L</div>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">Total wallet</div>
+            <div class="stat-val">$4,217</div>
+            <div class="stat-sub">≈ 28.4 SOL</div>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">Wallets aktif</div>
+            <div class="stat-val">8 <span style="font-size:13px;font-weight:400;color:var(--t3)">/ 24</span></div>
+            <div class="stat-sub">hari ini</div>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">Alerts today</div>
+            <div class="stat-val">12</div>
+            <div class="stat-sub">8 buy · 4 sell</div>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">My PNL</div>
+            <div class="stat-val pos">+$214</div>
+            <select class="stat-sel">
+              <option>1 day</option>
+              <option>7 day</option>
+              <option selected>30 day</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-hd">
+            <div class="card-title">
+              <div class="dot"></div> Recent transactions
+            </div>
+            <div class="card-actions">
+              <span class="pill on" onclick="filterTx('all',this)">All</span>
+              <span class="pill" onclick="filterTx('First buy',this)">First buy</span>
+              <span class="pill" onclick="filterTx('Sell all',this)">Sell all</span>
+              <span class="pill" onclick="filterTx('Partial sell',this)">Partial</span>
+            </div>
+          </div>
+          <div class="tx-wrap">
+            <table>
+              <colgroup>
+                <col style="width:56px">
+                <col style="width:80px">
+                <col style="width:105px">
+                <col style="width:100px">
+                <col style="width:82px">
+                <col style="width:76px">
+                <col style="width:52px">
+                <col style="width:78px">
+                <col style="width:62px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Age</th>
+                  <th>Type</th>
+                  <th>Wallet</th>
+                  <th>Token</th>
+                  <th style="text-align:right">SOL size</th>
+                  <th style="text-align:right">MCap</th>
+                  <th style="text-align:right">5m%</th>
+                  <th style="text-align:right">PNL</th>
+                  <th style="text-align:center">Convoy</th>
+                </tr>
+              </thead>
+              <tbody id="tx-body"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <div class="pg-info" id="pg-info">—</div>
+            <div class="pg-btns" id="pg-btns"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-hd">
+            <div class="card-title">Token heatmap — konvergensi hari ini</div><span class="badge badge-blue">4 token
+              aktif</span>
+          </div>
+          <div class="heat-grid">
+            <div class="heat-item">
+              <div class="heat-top">
+                <div class="heat-name"><a class="tlink" href="#">$BONK</a></div><span class="tag tag-buy">+22%</span>
+              </div>
+              <div class="heat-bar-bg">
+                <div class="heat-bar" style="width:90%;background:var(--pos)"></div>
+              </div>
+              <div class="heat-who">ansem.sol, Sol_Sniper_7, AlphaDegen</div>
+              <div class="heat-meta">MCap $9K · <strong>3 wallets</strong></div>
+            </div>
+            <div class="heat-item">
+              <div class="heat-top">
+                <div class="heat-name"><a class="tlink" href="#">$DOGE3</a></div><span class="tag tag-buy">+54%</span>
+              </div>
+              <div class="heat-bar-bg">
+                <div class="heat-bar" style="width:60%;background:var(--pos)"></div>
+              </div>
+              <div class="heat-who">Sol_Sniper_7, Trader_0x91</div>
+              <div class="heat-meta">MCap $2.1M · <strong>2 wallets</strong></div>
+            </div>
+            <div class="heat-item">
+              <div class="heat-top">
+                <div class="heat-name"><a class="tlink" href="#">$MOON7</a></div><span class="tag tag-more">+11%</span>
+              </div>
+              <div class="heat-bar-bg">
+                <div class="heat-bar" style="width:35%;background:#f59e0b"></div>
+              </div>
+              <div class="heat-who">AlphaDegen</div>
+              <div class="heat-meta">MCap $840K · 1 wallet</div>
+            </div>
+            <div class="heat-item">
+              <div class="heat-top">
+                <div class="heat-name"><a class="tlink" href="#">$PEPE2</a></div><span class="tag tag-sell">-18%</span>
+              </div>
+              <div class="heat-bar-bg">
+                <div class="heat-bar" style="width:20%;background:var(--neg)"></div>
+              </div>
+              <div class="heat-who">Trader_0x91</div>
+              <div class="heat-meta">MCap $12M · 1 jual</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="three">
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Portfolio performance</div>
+            </div>
+            <table>
+              <colgroup>
+                <col style="width:60px">
+                <col style="width:72px">
+                <col style="width:130px">
+                <col style="width:110px">
+                <col style="width:54px">
+                <col style="width:70px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th style="text-align:right">Balance</th>
+                  <th style="text-align:right">Realized / Unrealized</th>
+                  <th style="text-align:right">Invested / Sold</th>
+                  <th style="text-align:right">B/S</th>
+                  <th style="text-align:right">MCap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:500">$BONK</td>
+                  <td style="text-align:right">$32.7</td>
+                  <td style="text-align:right"><span class="pos">+$2.18</span> <span class="muted">/ +$0.90</span>
+                    <div class="mono" style="text-align:right">open</div>
+                  </td>
+                  <td style="text-align:right">$30.6 / $0</td>
+                  <td style="text-align:right">4/2</td>
+                  <td style="text-align:right">$9K</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500">$WIF</td>
+                  <td style="text-align:right">$18.2</td>
+                  <td style="text-align:right"><span class="pos">+$5.44</span> <span class="muted">/ -$0.40</span>
+                    <div class="mono" style="text-align:right">open</div>
+                  </td>
+                  <td style="text-align:right">$14.2 / $0</td>
+                  <td style="text-align:right">3/1</td>
+                  <td style="text-align:right">$2.1M</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500">$DOGE3</td>
+                  <td style="text-align:right">—</td>
+                  <td style="text-align:right"><span class="neg">-$1.20</span> <span class="muted">/ —</span>
+                    <div class="mono" style="text-align:right">closed</div>
+                  </td>
+                  <td style="text-align:right">$20.0 / $18.8</td>
+                  <td style="text-align:right">2/2</td>
+                  <td style="text-align:right">$840K</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Wallet tracker</div>
+              <div style="font-size:11px;color:var(--t3)">8 aktif hari ini</div>
+            </div>
+            <div class="wrow">
+              <div class="wleft">
+                <div class="sb-dot" style="background:var(--g)"></div>
+                <div>
+                  <div class="wname">ansem.sol</div>
+                  <div class="sb-sub">30s lalu</div>
+                </div>
+              </div>
+              <div class="wright">
+                <div class="wr-pct pos">WR 78%</div>
+                <div class="wr-bar">
+                  <div class="wr-fill" style="width:78%;background:var(--pos)"></div>
+                </div>
+                <div class="wr-sub">avg hold 4h</div>
+              </div>
+            </div>
+            <div class="wrow">
+              <div class="wleft">
+                <div class="sb-dot" style="background:var(--g)"></div>
+                <div>
+                  <div class="wname">Sol_Sniper_7</div>
+                  <div class="sb-sub">8m lalu</div>
+                </div>
+              </div>
+              <div class="wright">
+                <div class="wr-pct pos">WR 71%</div>
+                <div class="wr-bar">
+                  <div class="wr-fill" style="width:71%;background:var(--pos)"></div>
+                </div>
+                <div class="wr-sub">avg hold 2h</div>
+              </div>
+            </div>
+            <div class="wrow">
+              <div class="wleft">
+                <div class="sb-dot" style="background:var(--g)"></div>
+                <div>
+                  <div class="wname">AlphaDegen</div>
+                  <div class="sb-sub">2m lalu</div>
+                </div>
+              </div>
+              <div class="wright">
+                <div class="wr-pct pos">WR 65%</div>
+                <div class="wr-bar">
+                  <div class="wr-fill" style="width:65%;background:var(--pos)"></div>
+                </div>
+                <div class="wr-sub">avg hold 6h</div>
+              </div>
+            </div>
+            <div class="wrow">
+              <div class="wleft">
+                <div class="sb-dot" style="background:var(--amb)"></div>
+                <div>
+                  <div class="wname">Trader_0x91</div>
+                  <div class="sb-sub">22m lalu</div>
+                </div>
+              </div>
+              <div class="wright">
+                <div class="wr-pct" style="color:#d97706">WR 52%</div>
+                <div class="wr-bar">
+                  <div class="wr-fill" style="width:52%;background:#d97706"></div>
+                </div>
+                <div class="wr-sub">avg hold 1h</div>
+              </div>
+            </div>
+            <div class="wrow">
+              <div class="wleft">
+                <div class="sb-dot" style="background:var(--gray-dot)"></div>
+                <div>
+                  <div class="wname">CryptoKing99</div>
+                  <div class="sb-sub">3j lalu</div>
+                </div>
+              </div>
+              <div class="wright">
+                <div class="wr-pct neg">WR 41%</div>
+                <div class="wr-bar">
+                  <div class="wr-fill" style="width:41%;background:var(--neg)"></div>
+                </div>
+                <div class="wr-sub">avg hold 30m</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== WALLETS ===== -->
+      <div class="page" id="page-wallets">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">Wallet database</div>
+            <div class="page-sub">24 wallet terdaftar · 8 aktif hari ini</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input class="input" style="width:200px" placeholder="Cari wallet atau address…">
+            <select class="select">
+              <option>Semua kategori</option>
+              <option>KOL</option>
+              <option>Top trader</option>
+            </select>
+            <button class="btn btn-primary"
+              onclick="document.getElementById('add-wallet-card').style.display='block'"><i class="ti ti-plus"
+                style="font-size:13px"></i> Tambah wallet</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <span class="pill on">Semua (24)</span>
+          <span class="pill">KOL (8)</span>
+          <span class="pill">Top trader (14)</span>
+          <span class="pill">Aktif hari ini (8)</span>
+          <span class="pill neg" style="background:var(--neg-bg);color:var(--neg-t);border-color:transparent">Performa
+            buruk (3)</span>
+        </div>
+
+        <div class="card" id="add-wallet-card" style="display:none;margin-bottom:16px;">
+          <div class="card-hd">
+            <div class="card-title">Tambahkan Wallet Baru</div><button class="icon-btn"
+              onclick="document.getElementById('add-wallet-card').style.display='none'"><i class="ti ti-x"></i></button>
+          </div>
+          <form id="add-wallet-form" style="padding:14px;display:flex;gap:10px;align-items:flex-end;">
+            <div class="form-group" style="flex:1;margin-bottom:0">
+              <label class="form-label">Nama Wallet</label>
+              <input class="input" id="new-wallet-name" placeholder="Misal: ansem.sol" required>
+            </div>
+            <div class="form-group" style="flex:2;margin-bottom:0">
+              <label class="form-label">Alamat Wallet</label>
+              <input class="input" id="new-wallet-addr" placeholder="Paste alamat Solana" required>
+            </div>
+            <div class="form-group" style="flex:1;margin-bottom:0">
+              <label class="form-label">Tipe</label>
+              <select class="select" id="new-wallet-type" style="width:100%">
+                <option>Trader</option>
+                <option>KOL</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Tambah</button>
+          </form>
+        </div>
+
+        <div class="wallet-grid">
+          <div class="wallet-card">
+            <div class="wc-top">
+              <div class="wc-avatar" style="background:var(--accent-bg);color:var(--accent)">AS</div>
+              <div class="wc-meta">
+                <div class="wc-name">ansem.sol</div>
+                <div class="wc-addr">F4nR…2kLx</div>
+              </div>
+              <span class="badge badge-blue">KOL</span>
+            </div>
+            <div class="wc-stats">
+              <div class="wc-stat">
+                <div class="wc-sl">Win rate</div>
+                <div class="wc-sv pos">78%</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">PNL 30d</div>
+                <div class="wc-sv pos">+142 SOL</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">Avg hold</div>
+                <div class="wc-sv">4h 20m</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">Total trades</div>
+                <div class="wc-sv">87</div>
+              </div>
+            </div>
+            <div class="wc-footer">
+              <div class="activity-bar">
+                <div class="ab" style="height:40%;background:var(--pos)"></div>
+                <div class="ab" style="height:80%;background:var(--pos)"></div>
+                <div class="ab" style="height:30%;background:var(--neg)"></div>
+                <div class="ab" style="height:90%;background:var(--pos)"></div>
+                <div class="ab" style="height:60%;background:var(--pos)"></div>
+                <div class="ab" style="height:70%;background:var(--pos)"></div>
+                <div class="ab" style="height:50%;background:var(--pos)"></div>
+              </div>
+              <div style="display:flex;gap:5px">
+                <button class="btn" style="padding:4px 8px;font-size:11px"><i class="ti ti-external-link"
+                    style="font-size:12px"></i> Solscan</button>
+                <button class="btn" style="padding:4px 8px;font-size:11px"><i class="ti ti-bell"
+                    style="font-size:12px"></i> Alert</button>
+                <button class="btn btn-danger" style="padding:4px 8px;font-size:11px"><i class="ti ti-trash"
+                    style="font-size:12px"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wallet-card">
+            <div class="wc-top">
+              <div class="wc-avatar" style="background:var(--pos-bg);color:var(--pos-t)">SS</div>
+              <div class="wc-meta">
+                <div class="wc-name">Sol_Sniper_7</div>
+                <div class="wc-addr">B3wN…9pKj</div>
+              </div>
+              <span class="badge" style="background:var(--pos-bg);color:var(--pos-t)">Top</span>
+            </div>
+            <div class="wc-stats">
+              <div class="wc-stat">
+                <div class="wc-sl">Win rate</div>
+                <div class="wc-sv pos">71%</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">PNL 30d</div>
+                <div class="wc-sv pos">+98 SOL</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">Avg hold</div>
+                <div class="wc-sv">2h 10m</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">Total trades</div>
+                <div class="wc-sv">124</div>
+              </div>
+            </div>
+            <div class="wc-footer">
+              <div class="activity-bar">
+                <div class="ab" style="height:70%;background:var(--pos)"></div>
+                <div class="ab" style="height:90%;background:var(--pos)"></div>
+                <div class="ab" style="height:60%;background:var(--pos)"></div>
+                <div class="ab" style="height:40%;background:var(--neg)"></div>
+                <div class="ab" style="height:85%;background:var(--pos)"></div>
+                <div class="ab" style="height:55%;background:var(--pos)"></div>
+                <div class="ab" style="height:75%;background:var(--pos)"></div>
+              </div>
+              <div style="display:flex;gap:5px">
+                <button class="btn" style="padding:4px 8px;font-size:11px"><i class="ti ti-external-link"
+                    style="font-size:12px"></i> Solscan</button>
+                <button class="btn" style="padding:4px 8px;font-size:11px"><i class="ti ti-bell"
+                    style="font-size:12px"></i> Alert</button>
+                <button class="btn btn-danger" style="padding:4px 8px;font-size:11px"><i class="ti ti-trash"
+                    style="font-size:12px"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wallet-card">
+            <div class="wc-top">
+              <div class="wc-avatar" style="background:var(--warn-bg);color:var(--warn-t)">CK</div>
+              <div class="wc-meta">
+                <div class="wc-name">CryptoKing99</div>
+                <div class="wc-addr">A7mF…3jYc</div>
+              </div>
+              <span class="badge badge-blue">KOL</span>
+            </div>
+            <div class="wc-stats">
+              <div class="wc-stat">
+                <div class="wc-sl">Win rate</div>
+                <div class="wc-sv neg">41%</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">PNL 30d</div>
+                <div class="wc-sv neg">-12 SOL</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">Avg hold</div>
+                <div class="wc-sv">30m</div>
+              </div>
+              <div class="wc-stat">
+                <div class="wc-sl">Total trades</div>
+                <div class="wc-sv">63</div>
+              </div>
+            </div>
+            <div class="wc-footer">
+              <div class="activity-bar">
+                <div class="ab" style="height:80%;background:var(--neg)"></div>
+                <div class="ab" style="height:50%;background:var(--neg)"></div>
+                <div class="ab" style="height:30%;background:var(--pos)"></div>
+                <div class="ab" style="height:60%;background:var(--neg)"></div>
+                <div class="ab" style="height:40%;background:var(--neg)"></div>
+                <div class="ab" style="height:25%;background:var(--neg)"></div>
+                <div class="ab" style="height:45%;background:var(--neg)"></div>
+              </div>
+              <div style="display:flex;gap:5px">
+                <button class="btn" style="padding:4px 8px;font-size:11px"><i class="ti ti-external-link"
+                    style="font-size:12px"></i> Solscan</button>
+                <button class="btn" style="padding:4px 8px;font-size:11px"><i class="ti ti-bell"
+                    style="font-size:12px"></i> Alert</button>
+                <button class="btn btn-danger" style="padding:4px 8px;font-size:11px"><i class="ti ti-trash"
+                    style="font-size:12px"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;text-align:center;font-size:12px;color:var(--t3)">Menampilkan 3 dari 24 wallet · <a
+            class="tlink" href="#">Lihat semua</a></div>
+      </div>
+
+      <!-- ===== ANALYZER ===== -->
+      <div class="page" id="page-analyzer">
+        <div class="page-hd" style="border-bottom:none;margin-bottom:0;padding-bottom:12px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="az-search-wrap" style="width:auto">
+              <i class="ti ti-search"></i>
+              <input type="text" id="az-wallet-input" placeholder="Analyze other wallets..." style="width:250px">
+              <button class="btn btn-primary" id="az-start-btn"
+                style="border-radius:4px;padding:4px 10px;font-size:12px;margin-right:2px">Start</button>
+            </div>
+            <div class="card-actions"
+              style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:2px">
+              <span class="pill" style="padding:4px 8px" onclick="toggleTimePill(this)">1D</span>
+              <span class="pill" style="padding:4px 8px" onclick="toggleTimePill(this)">3D</span>
+              <span class="pill on" style="padding:4px 8px" onclick="toggleTimePill(this)">7D</span>
+              <span class="pill" style="padding:4px 8px" onclick="toggleTimePill(this)">30D</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="trackAnalyzedWallet()"><i class="ti ti-users"></i> Track this
+            wallet</button>
+        </div>
+
+        <div id="az-empty-state"
+          style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;color:var(--t3)">
+          <i class="ti ti-chart-bar" style="font-size:48px;margin-bottom:16px;opacity:0.5"></i>
+          <div style="font-size:16px;font-weight:500;color:var(--t1);margin-bottom:8px">Mulai Analisis Wallet</div>
+          <div style="font-size:13px;max-width:300px;line-height:1.5">Masukkan alamat dompet Solana di kolom pencarian
+            atas lalu klik "Start" untuk memuat performa historis, PNL, dan win rate.</div>
+        </div>
+
+        <div class="analyzer-grid" id="az-content" style="display:none">
+          <div class="card">
+            <div class="card-hd" style="border-bottom:none;padding-bottom:0">
+              <div class="card-title">Profit & Loss</div>
+            </div>
+            <div style="padding:0 14px">
+              <div class="pos" style="font-size:20px;font-weight:600" id="az-pnl-val">+$0.00K</div>
+              <div class="pos" style="font-size:11px" id="az-pnl-pct">+0.00%</div>
+              <div class="az-pnl-bar">
+                <div class="az-bar" style="height:30%;background:var(--pos)">
+                  <div style="position:absolute;bottom:-18px;left:0;font-size:10px;color:var(--t3)">May 7</div>
+                </div>
+                <div class="az-bar" style="height:90%;background:var(--pos)">
+                  <div style="position:absolute;bottom:-18px;left:0;font-size:10px;color:var(--t3)">May 8</div>
+                </div>
+                <div class="az-bar" style="height:15%;background:var(--pos)">
+                  <div style="position:absolute;bottom:-18px;left:0;font-size:10px;color:var(--t3)">May 9</div>
+                </div>
+                <div class="az-bar" style="height:40%;background:var(--neg)">
+                  <div style="position:absolute;bottom:-18px;left:0;font-size:10px;color:var(--t3)">May 10</div>
+                </div>
+                <div class="az-bar" style="height:50%;background:var(--neg)">
+                  <div style="position:absolute;bottom:-18px;left:0;font-size:10px;color:var(--t3)">May 11</div>
+                </div>
+                <div class="az-bar" style="height:60%;background:var(--pos)">
+                  <div style="position:absolute;bottom:-18px;left:0;font-size:10px;color:var(--t3)">May 12</div>
+                </div>
+                <div class="az-bar" style="height:20%;background:var(--pos)">
+                  <div style="position:absolute;bottom:-18px;left:0;font-size:10px;color:var(--t3)">May 13</div>
+                </div>
+              </div>
+              <div
+                style="display:flex;justify-content:space-between;margin-top:24px;margin-bottom:12px;font-size:12px;padding-top:10px;border-top:1px solid var(--border)">
+                <div><span class="muted">Win Rate</span> <span style="font-weight:600;font-size:16px;margin-left:4px"
+                    id="az-wr">0%</span></div>
+                <div style="text-align:right">
+                  <div><span class="muted">Realized PNL</span> <span class="pos" style="font-weight:500"
+                      id="az-rpnl">+$0</span></div>
+                  <div><span class="muted">Unrealized PNL</span> <span style="font-weight:500" id="az-upnl">$0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd" style="border-bottom:none;padding-bottom:0">
+              <div class="card-title">Analytics</div>
+            </div>
+            <div style="padding:14px">
+              <div class="az-stat-list">
+                <div class="az-stat-row">
+                  <span class="muted">SOL Balance</span>
+                  <div style="text-align:right;font-weight:500"><i class="ti ti-currency-solana"
+                      style="color:var(--accent)"></i> <span id="az-sol-bal">0.00</span> SOL</div>
+                </div>
+                <div class="az-stat-row">
+                  <span class="muted">Token Balance</span>
+                  <div style="text-align:right;font-weight:500"><span id="az-token-bal">0</span> Tokens</div>
+                </div>
+                <div class="az-stat-row">
+                  <span class="muted">Last Day Trades</span>
+                  <div style="text-align:right"><span class="pos" id="az-tbuy">0</span> <span class="muted">/</span>
+                    <span class="neg" id="az-tsell">0</span>
+                  </div>
+                </div>
+                <div class="az-stat-row">
+                  <span class="muted">Bought</span>
+                  <div style="text-align:right"><span class="pos" style="font-weight:500" id="az-bought">$0</span></div>
+                </div>
+                <div class="az-stat-row">
+                  <span class="muted">Sold</span>
+                  <div style="text-align:right"><span class="neg" style="font-weight:500" id="az-sold">$0</span></div>
+                </div>
+                <div class="az-stat-row">
+                  <span class="muted">Token Avg. Cost</span>
+                  <div style="text-align:right;font-weight:500">$67.61</div>
+                </div>
+                <div class="az-stat-row">
+                  <span class="muted">Total Avg. PNL</span>
+                  <div style="text-align:right"><span class="pos" style="font-weight:500">+$6.55</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd" style="border-bottom:none;padding-bottom:0">
+              <div class="card-title">PNL Distribution</div>
+            </div>
+            <div style="padding:14px">
+              <div class="az-dist-bar">
+                <div class="az-dist-fill" style="width:0%;background:#10b981"></div>
+                <div class="az-dist-fill" style="width:2%;background:#34d399"></div>
+                <div class="az-dist-fill" style="width:68%;background:#059669"></div>
+                <div class="az-dist-fill" style="width:29%;background:#ef4444"></div>
+                <div class="az-dist-fill" style="width:1%;background:#b91c1c"></div>
+              </div>
+              <div class="az-dist-item"><span class="muted"><span class="dot" style="background:#10b981"></span>
+                  500%+</span> <span>0 (0%)</span></div>
+              <div class="az-dist-item"><span class="muted"><span class="dot" style="background:#34d399"></span> 200 ~
+                  500%</span> <span>2 (2%)</span></div>
+              <div class="az-dist-item"><span class="muted"><span class="dot" style="background:#059669"></span> 0 ~
+                  200%</span> <span>68 (68%)</span></div>
+              <div class="az-dist-item"><span class="muted"><span class="dot" style="background:#ef4444"></span> -50% ~
+                  0%</span> <span>29 (29%)</span></div>
+              <div class="az-dist-item"><span class="muted"><span class="dot" style="background:#b91c1c"></span> &lt;
+                  -50%</span> <span>1 (1%)</span></div>
+              <button class="btn" style="width:100%;margin-top:14px;justify-content:center">View Distribution</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="az-table-card" style="display:none">
+          <div class="card-hd" style="border-bottom:none;padding:0;margin-bottom:14px">
+            <div class="tab-nav">
+              <button class="tab-btn" onclick="switchAzTab('positions', this)">Positions <span class="badge badge-gray"
+                  id="az-pos-count" style="margin-left:6px">8</span></button>
+              <button class="tab-btn active" onclick="switchAzTab('activity', this)">Activity</button>
+              <button class="tab-btn" onclick="switchAzTab('pnl', this)">Recent PNL's</button>
+            </div>
+          </div>
+
+          <div id="az-tab-activity">
+            <table>
+              <colgroup>
+                <col style="width:80px">
+                <col style="width:120px">
+                <col style="width:80px">
+                <col style="width:120px">
+                <col style="width:100px">
+                <col style="width:100px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Age</th>
+                  <th>Token</th>
+                  <th>Type</th>
+                  <th style="text-align:right">Amount</th>
+                  <th style="text-align:right">USD</th>
+                  <th style="text-align:right">MCap</th>
+                </tr>
+              </thead>
+              <tbody id="az-tbody-activity">
+                <tr>
+                  <td class="muted">2m 35s</td>
+                  <td style="font-weight:500">$FIFA</td>
+                  <td><span class="tag tag-sell">Sell</span></td>
+                  <td style="text-align:right">1.16M</td>
+                  <td style="text-align:right">$31.16</td>
+                  <td style="text-align:right">$26.9K</td>
+                </tr>
+                <tr>
+                  <td class="muted">5m 2s</td>
+                  <td style="font-weight:500">$FIFA</td>
+                  <td><span class="tag tag-buy">Buy</span></td>
+                  <td style="text-align:right">1.16M</td>
+                  <td style="text-align:right">$23.49</td>
+                  <td style="text-align:right">$20.3K</td>
+                </tr>
+                <tr>
+                  <td class="muted">56m 43s</td>
+                  <td style="font-weight:500">$CAGE</td>
+                  <td><span class="tag tag-sell">Sell</span></td>
+                  <td style="text-align:right">1.34M</td>
+                  <td style="text-align:right">$94.61</td>
+                  <td style="text-align:right">$69.2K</td>
+                </tr>
+                <tr>
+                  <td class="muted">1h 12m</td>
+                  <td style="font-weight:500">$BONK</td>
+                  <td><span class="tag tag-more">Buy more</span></td>
+                  <td style="text-align:right">450K</td>
+                  <td style="text-align:right">$12.50</td>
+                  <td style="text-align:right">$12M</td>
+                </tr>
+                <tr>
+                  <td class="muted">2h 5m</td>
+                  <td style="font-weight:500">$WIF</td>
+                  <td><span class="tag tag-partial">Partial</span></td>
+                  <td style="text-align:right">2.1M</td>
+                  <td style="text-align:right">$84.20</td>
+                  <td style="text-align:right">$8M</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="az-tab-positions" style="display:none;overflow-x:auto">
+            <table>
+              <colgroup>
+                <col style="width:200px">
+                <col style="width:120px">
+                <col style="width:140px">
+                <col style="width:100px">
+                <col style="width:100px">
+                <col style="width:140px">
+                <col style="width:140px">
+                <col style="width:80px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Balance</th>
+                  <th>Invested / Sold</th>
+                  <th>Buys / Sells</th>
+                  <th>Realized</th>
+                  <th>Unrealized</th>
+                  <th>Total Profit</th>
+                  <th>MCap</th>
+                </tr>
+              </thead>
+              <tbody id="az-tbody-positions">
+              </tbody>
+            </table>
+          </div>
+
+          <div id="az-tab-pnl" style="display:none;overflow-x:auto">
+            <table>
+              <colgroup>
+                <col style="width:240px">
+                <col style="width:160px">
+                <col style="width:160px">
+                <col style="width:160px">
+                <col style="width:100px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Invested</th>
+                  <th>Sold</th>
+                  <th>Profit & Loss</th>
+                  <th>Buys / Sells</th>
+                </tr>
+              </thead>
+              <tbody id="az-tbody-pnl">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PORTFOLIO ===== -->
+      <div class="page" id="page-portfolio">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">Portfolio performance</div>
+            <div class="page-sub">PNL, posisi, dan historis trade kamu</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <select class="select">
+              <option>30 hari</option>
+              <option>7 hari</option>
+              <option>1 hari</option>
+              <option>All time</option>
+            </select>
+            <button class="btn"><i class="ti ti-download" style="font-size:13px"></i> Export CSV</button>
+          </div>
+        </div>
+
+        <div class="pf-stat-row">
+          <div class="stat">
+            <div class="stat-lbl">Realized PNL</div>
+            <div class="stat-val pos">+$2,841</div>
+            <div class="stat-sub">+47.3 SOL</div>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">Unrealized PNL</div>
+            <div class="stat-val pos">+$490</div>
+            <div class="stat-sub">posisi terbuka</div>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">Total invested</div>
+            <div class="stat-val">$8,320</div>
+            <div class="stat-sub">56.1 SOL</div>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">Win rate</div>
+            <div class="stat-val">67%</div>
+            <div class="stat-sub">34W · 17L</div>
+          </div>
+          <div class="stat">
+            <div class="stat-lbl">Best trade</div>
+            <div class="stat-val pos">+312%</div>
+            <div class="stat-sub">$BONK · 14 Apr</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-hd">
+            <div class="card-title"><i class="ti ti-wallet"></i> Personal Wallets</div>
+            <button class="btn btn-primary" style="padding:4px 8px;font-size:11px"
+              onclick="document.getElementById('add-personal-wallet-form').style.display='flex'"><i
+                class="ti ti-plus"></i> Tambah</button>
+          </div>
+          <form id="add-personal-wallet-form"
+            style="display:none;padding:12px;gap:8px;align-items:flex-end;border-bottom:1px solid var(--border)">
+            <div class="form-group" style="flex:1;margin-bottom:0">
+              <label class="form-label">Alamat Wallet Pribadi</label>
+              <input class="input" id="new-personal-wallet-addr" placeholder="Paste alamat Solana" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Simpan</button>
+          </form>
+          <div id="personal-wallets-list" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+            <!-- list of personal wallets here -->
+          </div>
+        </div>
+
+        <div class="two" style="margin-bottom:12px">
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Posisi terbuka</div><span class="badge badge-green">2 aktif</span>
+            </div>
+            <table>
+              <colgroup>
+                <col style="width:70px">
+                <col style="width:80px">
+                <col style="width:90px">
+                <col style="width:80px">
+                <col style="width:90px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th style="text-align:right">Invested</th>
+                  <th style="text-align:right">Current</th>
+                  <th style="text-align:right">PNL</th>
+                  <th style="text-align:right">Trend 7d</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:500">$BONK</td>
+                  <td style="text-align:right">$30.6</td>
+                  <td style="text-align:right">$32.7</td>
+                  <td style="text-align:right"><span class="pos">+$2.18 (+7%)</span></td>
+                  <td style="text-align:right">
+                    <div class="sparkline" style="justify-content:flex-end">
+                      <div class="sp" style="height:40%;background:var(--pos)"></div>
+                      <div class="sp" style="height:55%;background:var(--pos)"></div>
+                      <div class="sp" style="height:70%;background:var(--pos)"></div>
+                      <div class="sp" style="height:60%;background:var(--pos)"></div>
+                      <div class="sp" style="height:90%;background:var(--pos)"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500">$WIF</td>
+                  <td style="text-align:right">$14.2</td>
+                  <td style="text-align:right">$18.2</td>
+                  <td style="text-align:right"><span class="pos">+$4.0 (+28%)</span></td>
+                  <td style="text-align:right">
+                    <div class="sparkline" style="justify-content:flex-end">
+                      <div class="sp" style="height:30%;background:var(--neg)"></div>
+                      <div class="sp" style="height:50%;background:var(--pos)"></div>
+                      <div class="sp" style="height:65%;background:var(--pos)"></div>
+                      <div class="sp" style="height:80%;background:var(--pos)"></div>
+                      <div class="sp" style="height:95%;background:var(--pos)"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">PNL harian (14 hari)</div>
+            </div>
+            <div style="padding:12px 14px">
+              <div style="display:flex;align-items:flex-end;gap:5px;height:72px;margin-bottom:6px">
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:30%;background:var(--neg-bg);border-top:2px solid var(--neg)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:55%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:40%;background:var(--neg-bg);border-top:2px solid var(--neg)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:70%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:85%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:45%;background:var(--neg-bg);border-top:2px solid var(--neg)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:95%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:60%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:35%;background:var(--neg-bg);border-top:2px solid var(--neg)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:75%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:100%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:65%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:40%;background:var(--neg-bg);border-top:2px solid var(--neg)">
+                </div>
+                <div
+                  style="flex:1;border-radius:2px 2px 0 0;height:80%;background:var(--pos-bg);border-top:2px solid var(--pos)">
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3)"><span>29
+                  Apr</span><span>12 Mei</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">Histori trade (closed)</div>
+            <div class="card-actions"><span class="pill on">Semua</span><span class="pill">Profit</span><span
+                class="pill">Loss</span></div>
+          </div>
+          <table>
+            <colgroup>
+              <col style="width:80px">
+              <col style="width:90px">
+              <col style="width:90px">
+              <col style="width:90px">
+              <col style="width:90px">
+              <col style="width:80px">
+              <col style="width:80px">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Beli</th>
+                <th>Jual</th>
+                <th style="text-align:right">Invested</th>
+                <th style="text-align:right">Return</th>
+                <th style="text-align:right">PNL %</th>
+                <th style="text-align:right">Hold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:500">$DOGE3</td>
+                <td>
+                  <div class="mono">14 Apr 09:12</div>
+                </td>
+                <td>
+                  <div class="mono">14 Apr 13:44</div>
+                </td>
+                <td style="text-align:right">2.0 SOL</td>
+                <td style="text-align:right">8.24 SOL</td>
+                <td style="text-align:right"><span class="pos">+312%</span></td>
+                <td style="text-align:right">4h 32m</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">$MOON7</td>
+                <td>
+                  <div class="mono">12 Apr 14:30</div>
+                </td>
+                <td>
+                  <div class="mono">12 Apr 18:10</div>
+                </td>
+                <td style="text-align:right">1.5 SOL</td>
+                <td style="text-align:right">2.18 SOL</td>
+                <td style="text-align:right"><span class="pos">+45%</span></td>
+                <td style="text-align:right">3h 40m</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">$PEPE2</td>
+                <td>
+                  <div class="mono">10 Apr 11:00</div>
+                </td>
+                <td>
+                  <div class="mono">10 Apr 12:22</div>
+                </td>
+                <td style="text-align:right">3.0 SOL</td>
+                <td style="text-align:right">2.46 SOL</td>
+                <td style="text-align:right"><span class="neg">-18%</span></td>
+                <td style="text-align:right">1h 22m</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== ALERTS ===== -->
+      <div class="page" id="page-alerts">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">Alerts</div>
+            <div class="page-sub">8 belum dibaca · 12 total hari ini</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn">Tandai semua dibaca</button>
+            <button class="btn btn-primary"><i class="ti ti-plus" style="font-size:13px"></i> Buat alert</button>
+          </div>
+        </div>
+
+        <div class="two" style="margin-bottom:12px;align-items:start">
+          <div>
+            <div class="card" style="margin-bottom:12px">
+              <div class="alert-filters">
+                <span class="pill on">Semua (12)</span>
+                <span class="pill">Buy (8)</span>
+                <span class="pill">Sell (4)</span>
+                <span class="pill">Convoy (3)</span>
+              </div>
+              <div class="alert-item unread-buy">
+                <div class="alert-icon" style="background:var(--pos-bg)"><i class="ti ti-trending-up"
+                    style="color:var(--pos);font-size:16px"></i></div>
+                <div class="al-main">
+                  <div class="al-title">ansem.sol membeli $BONK</div>
+                  <div class="al-sub">2.0 SOL · MCap $9K · <span class="pos" style="font-weight:500">+22% 5m</span>
+                  </div>
+                </div>
+                <div class="al-time">30s lalu</div>
+              </div>
+              <div class="alert-item unread-buy">
+                <div class="alert-icon" style="background:var(--neg-bg)"><i class="ti ti-users"
+                    style="color:var(--neg);font-size:16px"></i></div>
+                <div class="al-main">
+                  <div class="al-title">Convoy: 3 wallet masuk $BONK</div>
+                  <div class="al-sub">ansem.sol, Sol_Sniper_7, AlphaDegen · dalam 5 menit</div>
+                </div>
+                <div class="al-time">2m lalu</div>
+              </div>
+              <div class="alert-item unread-sell">
+                <div class="alert-icon" style="background:var(--neg-bg)"><i class="ti ti-trending-down"
+                    style="color:var(--neg);font-size:16px"></i></div>
+                <div class="al-main">
+                  <div class="al-title">Duvel menjual semua $WIF</div>
+                  <div class="al-sub">8.1 SOL keluar · <span class="pos" style="font-weight:500">+84% PNL</span> · hold
+                    6j</div>
+                </div>
+                <div class="al-time">47m lalu</div>
+              </div>
+              <div class="alert-item unread-buy">
+                <div class="alert-icon" style="background:var(--pos-bg)"><i class="ti ti-trending-up"
+                    style="color:var(--pos);font-size:16px"></i></div>
+                <div class="al-main">
+                  <div class="al-title">Sol_Sniper_7 first buy $DOGE3</div>
+                  <div class="al-sub">1.8 SOL · MCap $2.1M · entry awal</div>
+                </div>
+                <div class="al-time">2j lalu</div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon" style="background:var(--surface2)"><i class="ti ti-trending-down"
+                    style="color:var(--t3);font-size:16px"></i></div>
+                <div class="al-main">
+                  <div class="al-title">Cented menjual $MOODENG</div>
+                  <div class="al-sub">4.7 SOL · <span class="neg" style="font-weight:500">-8% PNL</span></div>
+                </div>
+                <div class="al-time">3j lalu</div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon" style="background:var(--warn-bg)"><i class="ti ti-alert-triangle"
+                    style="color:var(--warn-t);font-size:16px"></i></div>
+                <div class="al-main">
+                  <div class="al-title">CryptoKing99 performa buruk bulan ini</div>
+                  <div class="al-sub">Win rate 41% · 5 loss beruntun · pertimbangkan remove</div>
+                </div>
+                <div class="al-time">5j lalu</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-hd">
+                <div class="card-title"><i class="ti ti-settings" style="font-size:14px"></i> Alert rules aktif</div>
+                <button class="btn" style="font-size:11px;padding:3px 8px"><i class="ti ti-plus"
+                    style="font-size:12px"></i> Tambah</button>
+              </div>
+              <div style="padding:0">
+                <div
+                  style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:500;color:var(--t1)">First buy any KOL</div>
+                    <div style="font-size:11px;color:var(--t3)">Telegram + in-app · semua KOL</div>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                </div>
+                <div
+                  style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:500;color:var(--t1)">Convoy ≥ 2 wallet</div>
+                    <div style="font-size:11px;color:var(--t3)">Telegram · high priority</div>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                </div>
+                <div
+                  style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:500;color:var(--t1)">Sell all (top traders)</div>
+                    <div style="font-size:11px;color:var(--t3)">In-app · semua top trader</div>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                </div>
+                <div style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:12px;font-weight:500;color:var(--t1)">Size &gt; 5 SOL</div>
+                    <div style="font-size:11px;color:var(--t3)">Telegram · transaksi besar</div>
+                  </div>
+                  <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd">
+                <div class="card-title">Ringkasan hari ini</div>
+              </div>
+              <div style="padding:12px 14px">
+                <div
+                  style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:1px solid var(--border)">
+                  <span class="muted">Total alerts</span><span style="font-weight:500">12</span>
+                </div>
+                <div
+                  style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:1px solid var(--border)">
+                  <span class="muted">Buy signals</span><span style="font-weight:500;color:var(--pos)">8</span>
+                </div>
+                <div
+                  style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:1px solid var(--border)">
+                  <span class="muted">Sell signals</span><span style="font-weight:500;color:var(--neg)">4</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px"><span
+                    class="muted">Convoy alerts</span><span style="font-weight:500;color:var(--warn-t)">3</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS ===== -->
+      <div class="page" id="page-settings">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">Settings</div>
+            <div class="page-sub">Konfigurasi dashboard dan notifikasi</div>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <div class="settings-nav">
+            <button class="sn-item active" onclick="settingsNav('general',this)"><i class="ti ti-settings"
+                style="font-size:14px"></i> General</button>
+            <button class="sn-item" onclick="settingsNav('notifications',this)"><i class="ti ti-bell"
+                style="font-size:14px"></i> Notifikasi</button>
+            <button class="sn-item" onclick="settingsNav('sound',this)"><i class="ti ti-volume"
+                style="font-size:14px"></i> Alert sound</button>
+            <button class="sn-item" onclick="settingsNav('filters',this)"><i class="ti ti-filter"
+                style="font-size:14px"></i> Filter</button>
+            <button class="sn-item" onclick="settingsNav('connections',this)"><i class="ti ti-plug"
+                style="font-size:14px"></i> API & koneksi</button>
+            <button class="sn-item" onclick="settingsNav('users',this)" id="nav-users-admin" style="display:none"><i
+                class="ti ti-users" style="font-size:14px"></i> Users</button>
+            <button class="sn-item" onclick="settingsNav('security',this)"><i class="ti ti-lock"
+                style="font-size:14px"></i> Keamanan</button>
+          </div>
+
+          <div id="settings-content">
+            <div id="s-general" class="settings-card">
+              <div class="section-title">Tampilan</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Dark mode</div>
+                  <div class="toggle-desc">Gunakan tema gelap untuk dashboard</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="s-dark" onchange="toggleDarkSetting(this)"><span
+                    class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Compact view</div>
+                  <div class="toggle-desc">Perkecil spacing untuk muat lebih banyak data</div>
+                </div>
+                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Auto-refresh live feed</div>
+                  <div class="toggle-desc">Update otomatis tanpa reload halaman</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="divider"></div>
+              <div class="section-title">Default tampilan</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">PNL default period</label>
+                  <select class="select" style="width:100%">
+                    <option>30 hari</option>
+                    <option>7 hari</option>
+                    <option>1 hari</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Timezone</label>
+                  <select class="select" style="width:100%">
+                    <option>Asia/Jakarta (WIB)</option>
+                    <option>UTC</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="s-notifications" class="settings-card" style="display:none">
+              <div class="section-title">Telegram bot</div>
+              <div class="form-group">
+                <label class="form-label">Bot token</label>
+                <input class="input" type="password" value="7234819234:AAH-xxxxxxxxxxxx"
+                  placeholder="Masukkan bot token">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Chat ID</label>
+                <input class="input" value="@yourchannel" placeholder="Chat ID atau username">
+              </div>
+              <button class="btn btn-primary" style="margin-bottom:14px"><i class="ti ti-send"
+                  style="font-size:13px"></i> Test kirim pesan</button>
+              <div class="divider"></div>
+              <div class="section-title">Jenis notifikasi</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">First buy alert</div>
+                  <div class="toggle-desc">Kirim notif saat wallet tracked pertama kali beli token baru</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Convoy alert</div>
+                  <div class="toggle-desc">Kirim notif saat ≥2 wallet beli token yang sama dalam 5 menit</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Sell all alert</div>
+                  <div class="toggle-desc">Kirim notif saat wallet tracked jual semua posisi</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Large transaction alert</div>
+                  <div class="toggle-desc">Kirim notif transaksi di atas threshold SOL</div>
+                </div>
+                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="divider"></div>
+              <div class="section-title">Popup UI (Web Toasts)</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Tampilkan Popup Transaksi</div>
+                  <div class="toggle-desc">Menampilkan notifikasi kecil di sudut kanan layar saat ada transaksi.</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="setting-toast-enabled" checked
+                    onchange="saveToastSettings()"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="sound-master">
+                <div>
+                  <div class="toggle-label">Transparansi Popup</div>
+                  <div class="toggle-desc">Atur agar popup tidak terlalu menutupi layar (Opacity).</div>
+                </div>
+                <div class="range-wrap">
+                  <input type="range" id="setting-toast-opacity" min="0.1" max="1.0" step="0.1" value="1.0"
+                    oninput="saveToastSettings(this.value)">
+                  <span id="setting-toast-opacity-val" style="font-size:12px;color:var(--t2);min-width:34px">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="s-sound" class="settings-card" style="display:none">
+              <div class="section-title">Alert sound transaksi</div>
+              <div class="sound-master">
+                <div>
+                  <div class="toggle-label">Aktifkan suara transaksi</div>
+                  <div class="toggle-desc">Setiap transaksi live akan memakai bunyi berbeda untuk Buy, Sell, dan Partial
+                    sell.</div>
+                </div>
+                <div class="sound-actions" style="justify-content:flex-end">
+                  <button class="btn" onclick="triggerSound('First buy')"><i class="ti ti-player-play"
+                      style="font-size:12px"></i> Test</button>
+                  <label class="toggle"><input type="checkbox" id="sound-enabled" checked
+                      onchange="setSoundEnabled(this.checked,true)"><span class="toggle-slider"></span></label>
+                </div>
+              </div>
+              <div class="sound-master">
+                <div>
+                  <div class="toggle-label">Volume master</div>
+                  <div class="toggle-desc">Atur keras suara tanpa mengubah volume browser.</div>
+                </div>
+                <div class="range-wrap">
+                  <input type="range" id="sound-volume" min="0" max="100" value="40" oninput="setVolume(this.value)">
+                  <span id="sound-volume-pct" style="font-size:12px;color:var(--t2);min-width:34px">40%</span>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="section-title">Jenis transaksi</div>
+              <div class="sound-list">
+                <div class="sound-row">
+                  <div class="sound-ico" style="background:var(--pos-bg)"><i class="ti ti-trending-up"
+                      style="color:var(--pos);font-size:17px"></i></div>
+                  <div class="toggle-info">
+                    <div class="toggle-label">Buy / First buy</div>
+                    <div class="toggle-desc">Nada naik tiga langkah untuk sinyal entry baru.</div>
+                  </div>
+                  <select class="select sound-select" id="sound-preset-first-buy"
+                    onchange="setSoundPreset('First buy',this.value)">
+                    <option value="rise" selected>Rise</option>
+                    <option value="ping">Ping</option>
+                    <option value="pulse">Pulse</option>
+                  </select>
+                  <div class="sound-actions">
+                    <button class="btn" onclick="triggerSound('First buy')"><i class="ti ti-player-play"
+                        style="font-size:12px"></i> Test</button>
+                    <label class="toggle"><input type="checkbox" checked
+                        onchange="setSoundTypeEnabled('First buy',this.checked)"><span
+                        class="toggle-slider"></span></label>
+                  </div>
+                </div>
+                <div class="sound-row">
+                  <div class="sound-ico" style="background:var(--info-bg)"><i class="ti ti-plus"
+                      style="color:var(--info-t);font-size:17px"></i></div>
+                  <div class="toggle-info">
+                    <div class="toggle-label">Buy more</div>
+                    <div class="toggle-desc">Nada naik lebih pendek untuk tambah posisi.</div>
+                  </div>
+                  <select class="select sound-select" id="sound-preset-buy-more"
+                    onchange="setSoundPreset('Buy more',this.value)">
+                    <option value="step" selected>Step</option>
+                    <option value="ping">Ping</option>
+                    <option value="pulse">Pulse</option>
+                  </select>
+                  <div class="sound-actions">
+                    <button class="btn" onclick="triggerSound('Buy more')"><i class="ti ti-player-play"
+                        style="font-size:12px"></i> Test</button>
+                    <label class="toggle"><input type="checkbox" checked
+                        onchange="setSoundTypeEnabled('Buy more',this.checked)"><span
+                        class="toggle-slider"></span></label>
+                  </div>
+                </div>
+                <div class="sound-row">
+                  <div class="sound-ico" style="background:var(--neg-bg)"><i class="ti ti-trending-down"
+                      style="color:var(--neg);font-size:17px"></i></div>
+                  <div class="toggle-info">
+                    <div class="toggle-label">Sell</div>
+                    <div class="toggle-desc">Nada turun untuk wallet keluar penuh dari posisi.</div>
+                  </div>
+                  <select class="select sound-select" id="sound-preset-sell-all"
+                    onchange="setSoundPreset('Sell all',this.value)">
+                    <option value="fall" selected>Fall</option>
+                    <option value="drop">Drop</option>
+                    <option value="pulse">Pulse</option>
+                  </select>
+                  <div class="sound-actions">
+                    <button class="btn" onclick="triggerSound('Sell all')"><i class="ti ti-player-play"
+                        style="font-size:12px"></i> Test</button>
+                    <label class="toggle"><input type="checkbox" checked
+                        onchange="setSoundTypeEnabled('Sell all',this.checked)"><span
+                        class="toggle-slider"></span></label>
+                  </div>
+                </div>
+                <div class="sound-row">
+                  <div class="sound-ico" style="background:var(--warn-bg)"><i class="ti ti-minus"
+                      style="color:var(--warn-t);font-size:17px"></i></div>
+                  <div class="toggle-info">
+                    <div class="toggle-label">Partial sell</div>
+                    <div class="toggle-desc">Bunyi pendek netral agar tidak sekeras sell penuh.</div>
+                  </div>
+                  <select class="select sound-select" id="sound-preset-partial-sell"
+                    onchange="setSoundPreset('Partial sell',this.value)">
+                    <option value="dip" selected>Dip</option>
+                    <option value="tick">Tick</option>
+                    <option value="pulse">Pulse</option>
+                  </select>
+                  <div class="sound-actions">
+                    <button class="btn" onclick="triggerSound('Partial sell')"><i class="ti ti-player-play"
+                        style="font-size:12px"></i> Test</button>
+                    <label class="toggle"><input type="checkbox" checked
+                        onchange="setSoundTypeEnabled('Partial sell',this.checked)"><span
+                        class="toggle-slider"></span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="section-title">Saran monitoring</div>
+              <div style="font-size:12px;color:var(--t2);line-height:1.6">
+                Prioritaskan suara hanya untuk transaksi yang lolos filter SOL size, market cap, dan wallet score agar
+                alert tidak terlalu ramai saat market sedang cepat.
+              </div>
+            </div>
+
+            <div id="s-filters" class="settings-card" style="display:none">
+              <div class="section-title">Filter transaksi</div>
+              <div class="threshold-row">
+                <div>
+                  <div class="thr-label">Minimum SOL size</div>
+                  <div class="thr-sub">Abaikan transaksi di bawah nilai ini</div>
+                </div>
+                <input class="input" style="width:120px" type="number" value="0.1" step="0.05" min="0">
+              </div>
+              <div class="threshold-row">
+                <div>
+                  <div class="thr-label">Minimum MCap (USD)</div>
+                  <div class="thr-sub">Abaikan token di bawah market cap ini</div>
+                </div>
+                <input class="input" style="width:120px" type="number" value="5000">
+              </div>
+              <div class="threshold-row">
+                <div>
+                  <div class="thr-label">Convoy window (menit)</div>
+                  <div class="thr-sub">Jendela waktu untuk hitung convoy</div>
+                </div>
+                <input class="input" style="width:120px" type="number" value="5" min="1" max="60">
+              </div>
+              <div class="threshold-row">
+                <div>
+                  <div class="thr-label">Min wallets untuk convoy</div>
+                  <div class="thr-sub">Minimal berapa wallet untuk trigger convoy alert</div>
+                </div>
+                <input class="input" style="width:120px" type="number" value="2" min="2">
+              </div>
+              <div class="divider"></div>
+              <div class="section-title">Kategori transaksi</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Tampilkan "First buy" saja</div>
+                  <div class="toggle-desc">Filter tabel hanya ke entry pertama per token per wallet</div>
+                </div>
+                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Sembunyikan dust transactions</div>
+                  <div class="toggle-desc">Sembunyikan transaksi &lt;0.01 SOL</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div style="margin-top:16px"><button class="btn btn-primary">Simpan filter</button></div>
+            </div>
+
+            <div id="s-connections" class="settings-card" style="display:none">
+              <div class="section-title">API connections</div>
+              <div class="api-status">
+                <div class="api-status-item">
+                  <div class="api-status-top"><span class="api-status-name">Helius</span><span class="badge badge-gray"
+                      id="api-status-helius">Not set</span></div>
+                  <div class="api-hint">Realtime wallet transaction stream.</div>
+                </div>
+                <div class="api-status-item">
+                  <div class="api-status-top"><span class="api-status-name">Jupiter</span><span class="badge badge-gray"
+                      id="api-status-jupiter">Not set</span></div>
+                  <div class="api-hint">Price and token quote enrichment.</div>
+                </div>
+                <div class="api-status-item">
+                  <div class="api-status-top"><span class="api-status-name">Telegram</span><span
+                      class="badge badge-gray" id="api-status-telegram">Not set</span></div>
+                  <div class="api-hint">Optional external alert channel.</div>
+                </div>
+                <div class="api-status-item">
+                  <div class="api-status-top"><span class="api-status-name">RugCheck</span><span
+                      class="badge badge-gray" id="api-status-rugcheck">Not set</span></div>
+                  <div class="api-hint">Token risk and holder checks.</div>
+                </div>
+              </div>
+
+              <form id="api-settings-form">
+                <div class="api-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="helius-api-key">Helius API key</label>
+                    <input class="input" id="helius-api-key" type="password" autocomplete="off"
+                      placeholder="Paste Helius API key">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="jupiter-api-key">Jupiter API key</label>
+                    <input class="input" id="jupiter-api-key" type="password" autocomplete="off" placeholder="Optional">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="telegram-bot-token">Telegram bot token</label>
+                    <input class="input" id="telegram-bot-token" type="password" autocomplete="off"
+                      placeholder="Optional">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="telegram-chat-id">Telegram chat ID</label>
+                    <input class="input" id="telegram-chat-id" autocomplete="off" placeholder="@channel atau chat id">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="rugcheck-api-url">RugCheck API URL</label>
+                  <input class="input" id="rugcheck-api-url" autocomplete="off" value="https://api.rugcheck.xyz">
+                </div>
+                <div class="form-group" style="display:none">
+                  <textarea class="input" id="tracked-wallets"></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Tracked wallets</label>
+                  <div
+                    style="font-size:12px;padding:10px;background:var(--surface2);border-radius:6px;border:1px solid var(--border)">
+                    Kelola daftar wallet yang dilacak langsung melalui tab <strong>Wallets</strong>.
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="system-mode">Backend Mode</label>
+                  <select class="select" id="system-mode" style="width:100%">
+                    <option value="simulation">Simulation (Mock Data)</option>
+                    <option value="live">Live (Real Solana WebSockets)</option>
+                  </select>
+                  <div style="font-size:11px;color:var(--t3);margin-top:4px">Pilih Live untuk menggunakan WebSocket
+                    Solana asli.</div>
+                </div>
+                <div class="settings-save-row" style="border:none;padding-top:20px">
+                  <button class="btn btn-primary" type="submit"><i class="ti ti-device-floppy"></i> Simpan API
+                    setting</button>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <button class="btn" type="button" onclick="testBackend()"><i class="ti ti-plug"></i> Test
+                      backend</button>
+                    <button class="btn" type="button" onclick="testLiveNotification()"><i
+                        class="ti ti-bell-ringing"></i> Test Notif</button>
+                    <span class="settings-msg" id="api-settings-msg" style="font-size:11px;color:var(--t3)"></span>
+                  </div>
+                </div>
+              </form>
+              <div class="divider"></div>
+              <div class="api-hint">
+                API key disimpan di backend lokal, bukan di localStorage browser. Untuk production, file config ini
+                perlu diganti secret manager atau database terenkripsi.
+              </div>
+            </div>
+
+            <div id="s-security" class="settings-card" style="display:none">
+              <div class="section-title">Ubah Password</div>
+              <form id="form-change-password" onsubmit="changePassword(event)">
+                <div class="form-group">
+                  <label class="form-label">Password Lama</label>
+                  <input class="input" type="password" id="pwd-old" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Password Baru</label>
+                  <input class="input" type="password" id="pwd-new" required minlength="6">
+                </div>
+                <button class="btn btn-primary" type="submit">Update Password</button>
+              </form>
+              <div class="divider"></div>
+              <div class="section-title">Session</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Auto logout setelah idle</div>
+                  <div class="toggle-desc">Logout otomatis setelah 24 jam tidak aktif</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-label">Log akses</div>
+                  <div class="toggle-desc">Catat semua aktivitas login ke database</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div style="margin-top:16px"><button class="btn btn-primary">Simpan perubahan</button></div>
+            </div>
+
+            <div id="s-users" class="settings-card" style="display:none">
+              <div class="section-title">Manajemen Akun (Admin Only)</div>
+              <p style="font-size:12px;color:var(--t3);margin-bottom:14px">Tambahkan teman atau tim Anda untuk mengakses
+                dashboard ini.</p>
+              <form id="form-add-user" onsubmit="addUser(event)" style="margin-bottom:20px">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Email Baru</label>
+                    <input class="input" type="email" id="user-email" placeholder="contoh@arisdashboard.local" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Password Sementara</label>
+                    <input class="input" type="text" id="user-password" placeholder="minimal 6 karakter" required
+                      minlength="6">
+                  </div>
+                </div>
+                <button class="btn btn-primary" type="submit"><i class="ti ti-user-plus"></i> Tambah User</button>
+              </form>
+              <div class="section-title">Daftar Akun</div>
+              <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;overflow-x:auto">
+                <table style="width:100%;text-align:left">
+                  <thead>
+                    <tr>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th style="width:60px">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-list">
+                    <!-- Diisi dari JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const DEMO_AUTH = { email: 'admin@arisdashboard.local', initials: 'YN' };
+    let currentUser = null;
+    let txStream = null;
+
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, {
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request gagal');
+      return data;
+    }
+
+    function setAuthView(isLoggedIn, user = null) {
+      currentUser = user;
+      document.body.classList.toggle('auth-lock', !isLoggedIn);
+      const error = document.getElementById('login-error');
+      if (error) error.classList.remove('show');
+      if (isLoggedIn) {
+        const avatar = document.querySelector('.avatar');
+        if (avatar) avatar.textContent = (user && user.initials) || DEMO_AUTH.initials;
+        loadApiSettings();
+        connectTransactionStream();
+        fetchRecentTx();
+
+        // Check if admin
+        if (user && user.role === 'admin') {
+          const navUsers = document.getElementById('nav-users-admin');
+          if (navUsers) navUsers.style.display = 'flex';
+          loadUsers();
+        } else {
+          const navUsers = document.getElementById('nav-users-admin');
+          if (navUsers) navUsers.style.display = 'none';
+        }
+      } else {
+        disconnectTransactionStream();
+      }
+    }
+
+    async function login(email, password) {
+      try {
+        const data = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+        setAuthView(true, data.user);
+      } catch (err) {
+        const error = document.getElementById('login-error');
+        if (error) {
+          error.textContent = err.message || 'Email atau password tidak sesuai.';
+          error.classList.add('show');
+        }
+      }
+    }
+
+    async function logout() {
+      try { await apiFetch('/api/auth/logout', { method: 'POST', body: '{}' }); } catch (e) { }
+      setAuthView(false);
+      nav('dashboard');
+      const email = document.getElementById('login-email');
+      const password = document.getElementById('login-password');
+      if (email) email.value = DEMO_AUTH.email;
+      if (password) password.value = '';
+    }
+
+    async function setupAuth() {
+      const form = document.getElementById('login-form');
+      if (form) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          login(document.getElementById('login-email').value, document.getElementById('login-password').value);
+        });
+      }
+      try {
+        const data = await apiFetch('/api/auth/session');
+        setAuthView(Boolean(data.authenticated), data.user || null);
+      } catch (e) {
+        setAuthView(false);
+      }
+    }
+
+    async function changePassword(e) {
+      e.preventDefault();
+      const oldPwd = document.getElementById('pwd-old').value;
+      const newPwd = document.getElementById('pwd-new').value;
+
+      try {
+        await apiFetch('/api/auth/password', {
+          method: 'POST',
+          body: JSON.stringify({ oldPassword: oldPwd, newPassword: newPwd })
+        });
+        alert('Password berhasil diubah. Silakan login kembali.');
+        logout();
+      } catch (err) {
+        alert(err.message || 'Gagal mengubah password');
+      }
+    }
+
+    async function loadUsers() {
+      try {
+        const users = await apiFetch('/api/users');
+        const tbody = document.getElementById('admin-users-list');
+        if (!tbody) return;
+
+        tbody.innerHTML = users.map(u => `
+      <tr>
+        <td><div style="font-weight:500;font-size:12px">${u.email}</div></td>
+        <td><span class="badge ${u.role === 'admin' ? 'badge-blue' : 'badge-gray'}">${u.role}</span></td>
+        <td>
+          ${u.role !== 'admin' ? `<button class="btn btn-danger" style="padding:4px 8px" onclick="deleteUser('${encodeURIComponent(u.email)}')"><i class="ti ti-trash"></i></button>` : ''}
+        </td>
+      </tr>
+    `).join('');
+      } catch (err) {
+        console.warn('Gagal memuat daftar user', err);
+      }
+    }
+
+    async function addUser(e) {
+      e.preventDefault();
+      const email = document.getElementById('user-email').value;
+      const password = document.getElementById('user-password').value;
+
+      try {
+        await apiFetch('/api/users', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+        alert('User berhasil ditambahkan!');
+        document.getElementById('user-email').value = '';
+        document.getElementById('user-password').value = '';
+        loadUsers();
+      } catch (err) {
+        alert(err.message || 'Gagal menambahkan user');
+      }
+    }
+
+    async function deleteUser(emailRaw) {
+      if (!confirm('Apakah Anda yakin ingin menghapus user ini?')) return;
+      try {
+        await apiFetch('/api/users/' + emailRaw, { method: 'DELETE' });
+        loadUsers();
+      } catch (err) {
+        alert(err.message || 'Gagal menghapus user');
+      }
+    }
+
+    const wallets = ['ansem.sol', 'Sol_Sniper_7', 'AlphaDegen', 'Trader_0x91', 'MoonBag Pro', 'DeFi_Hunter', 'SolWhale_X', 'CryptoKing99', 'GemFinder_K', 'Trader_0x44'];
+    const addrs = ['F4nR…2kLx', 'B3wN…9pKj', '9Btz…5wAm', 'C9aL…1bXw', 'E5vQ…4rTs', 'G1dY…6cUn', 'D2kP…8nRq', 'A7mF…3jYc', 'H8xB…2oVs', 'K2pR…9mYt'];
+    const tokens = ['$BONK', '$PEPE2', '$DOGE3', '$MOON7', '$WIF', '$BOME', '$MYRO', '$POPCAT', '$GUAC', '$NYAN', '$SLERF', '$CAT'];
+    const types = ['First buy', 'Sell all', 'Partial sell', 'Buy more', 'First buy', 'Sell all', 'Buy more', 'First buy', 'Partial sell', 'Sell all'];
+    const tagClass = { 'First buy': 'tag-buy', 'Sell all': 'tag-sell', 'Partial sell': 'tag-partial', 'Buy more': 'tag-more' };
+    const ages = ['12s', '28s', '45s', '1m', '2m', '3m', '4m', '5m', '7m', '8m', '10m', '12m', '14m', '16m', '18m', '20m', '22m', '25m', '27m', '30m', '33m', '36m', '39m', '42m', '45m', '48m', '50m', '53m', '56m', '1h', '1h3m', '1h7m', '1h12m', '1h18m', '1h24m', '1h30m', '1h38m', '1h45m', '1h52m', '2h', '2h10m', '2h22m', '2h35m', '2h48m', '3h', '3h15m', '3h30m'];
+    const mcaps = ['$9K', '$12M', '$2.1M', '$840K', '$450K', '$1.2M', '$340K', '$5.6M', '$890K', '$67K', '$3.4M', '$220K'];
+    const convoys = [null, '3 wallets', null, '2 wallets', null, null, '2 wallets', null, null, '3 wallets', null, null, null, '2 wallets', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
+
+    let allTx = ages.map((_, i) => ({
+      age: ages[i], type: types[i % types.length],
+      wallet: wallets[i % wallets.length], addr: addrs[i % addrs.length],
+      token: tokens[i % tokens.length], sol: (Math.random() * 4 + 0.1).toFixed(2),
+      mcap: mcaps[i % mcaps.length],
+      m5: parseFloat((Math.random() * 10 - 4).toFixed(1)),
+      pnl: parseFloat((Math.random() * 120 - 30).toFixed(1)),
+      convoy: convoys[i]
+    }));
+
+    let filtered = allTx;
+    const PER = 10; let page = 1;
+
+    function filterTx(f, el) {
+      document.querySelectorAll('.card-actions .pill').forEach(p => p.classList.remove('on'));
+      el.classList.add('on');
+      filtered = f === 'all' ? allTx : allTx.filter(t => t.type === f);
+      page = 1; renderTable();
+    }
+
+    function renderTable() {
+      const total = filtered.length;
+      const totalPages = Math.ceil(total / PER);
+      const sl = filtered.slice((page - 1) * PER, (page - 1) * PER + PER);
+      document.getElementById('tx-body').innerHTML = sl.map(tx => {
+        const pc = tx.pnl >= 0 ? 'color:var(--pos)' : 'color:var(--neg)';
+        const mc = tx.m5 >= 0 ? 'color:var(--pos)' : 'color:var(--neg)';
+        const conv = tx.convoy ? `<span class="${tx.convoy.startsWith('3') ? 'convoy-hot' : 'convoy-mid'}">${tx.convoy}</span>` : `<span class="muted">—</span>`;
+        // Age: use data-recv so the ticker can update it live
+        const ageLabel = tx.receivedAt ? formatAge(tx) : (tx.age || 'just now');
+        const gmgnUrl = tx.tokenAddress ? `https://gmgn.ai/sol/token/${tx.tokenAddress}` : '#';
+        const tokenLink = `<a class="tlink" href="${gmgnUrl}" target="${tx.tokenAddress ? '_blank' : '_self'}" rel="noopener">${tx.token || 'Unknown'}</a>`;
+        return `<tr>
+      <td class="muted" data-recv="${tx.receivedAt || ''}">${ageLabel}</td>
+      <td><span class="tag ${tagClass[tx.type] || 'tag-buy'}">${tx.type}</span></td>
+      <td><div style="font-weight:500;font-size:12px">${tx.wallet}</div><div class="mono">${tx.addr}</div></td>
+      <td>${tokenLink}<div class="mono">${(tx.token || '').replace('$', '') || '?'}/SOL</div></td>
+      <td style="text-align:right">${tx.sol} SOL<div class="mono" style="text-align:right">$${Math.round(Number(tx.sol) * 148)}</div></td>
+      <td style="text-align:right">${tx.mcap}</td>
+      <td style="text-align:right;${mc}">${tx.m5 >= 0 ? '+' : ''}${tx.m5}%</td>
+      <td style="text-align:right;font-weight:500;${pc}">${tx.pnl >= 0 ? '+' : ''}${tx.pnl}%</td>
+      <td style="text-align:center">${conv}</td>
+    </tr>`;
+      }).join('');
+
+      const s = (page - 1) * PER;
+      document.getElementById('pg-info').textContent = `${s + 1}–${Math.min(s + PER, total)} dari ${total} transaksi`;
+      let phtml = `<button class="pg-btn" onclick="goPage(${page - 1})" ${page === 1 ? 'disabled' : ''}><i class="ti ti-chevron-left" style="font-size:12px;vertical-align:-1px"></i> Prev</button>`;
+      const ps = Math.max(1, page - 2), pe = Math.min(totalPages, page + 2);
+      for (let i = ps; i <= pe; i++)phtml += `<button class="pg-btn ${i === page ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+      phtml += `<button class="pg-btn" onclick="goPage(${page + 1})" ${page === totalPages ? 'disabled' : ''}>Next <i class="ti ti-chevron-right" style="font-size:12px;vertical-align:-1px"></i></button>`;
+      document.getElementById('pg-btns').innerHTML = phtml;
+      document.querySelector('.tx-wrap').scrollTop = 0;
+    }
+
+    function goPage(p) { const tp = Math.ceil(filtered.length / PER); if (p < 1 || p > tp) return; page = p; renderTable(); }
+
+    let isDark = false;
+    function toggleDark() { isDark = !isDark; document.body.classList.toggle('dark', isDark); document.getElementById('dm-icon').className = isDark ? 'ti ti-sun' : 'ti ti-moon'; document.getElementById('dm-lbl').textContent = isDark ? 'Light' : 'Dark'; const sc = document.getElementById('s-dark'); if (sc) sc.checked = isDark; }
+    function toggleDarkSetting(el) { isDark = el.checked; document.body.classList.toggle('dark', isDark); document.getElementById('dm-icon').className = isDark ? 'ti ti-sun' : 'ti ti-moon'; document.getElementById('dm-lbl').textContent = isDark ? 'Light' : 'Dark'; }
+
+    const pages = ['dashboard', 'wallets', 'analyzer', 'portfolio', 'alerts', 'settings'];
+    function nav(p) {
+      pages.forEach(pg => {
+        document.getElementById('page-' + pg).classList.toggle('active', pg === p);
+      });
+      document.querySelectorAll('.nav-link').forEach((el, i) => { el.classList.toggle('active', pages[i] === p); });
+    }
+
+    function toggleTimePill(el) {
+      el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+      el.classList.add('on');
+    }
+
+    function settingsNav(sec, el) {
+      ['general', 'notifications', 'sound', 'filters', 'connections', 'users', 'security'].forEach(s => {
+        const el2 = document.getElementById('s-' + s);
+        if (el2) el2.style.display = s === sec ? 'block' : 'none';
+      });
+      document.querySelectorAll('.sn-item').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      if (sec === 'connections') loadApiSettings();
+    }
+
+    function setApiBadge(id, connected) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'badge ' + (connected ? 'badge-green' : 'badge-gray');
+      el.textContent = connected ? 'Connected' : 'Not set';
+    }
+
+    function updateApiStatus(settings) {
+      const c = settings.connected || {};
+      setApiBadge('api-status-helius', c.helius);
+      setApiBadge('api-status-jupiter', c.jupiter);
+      setApiBadge('api-status-telegram', c.telegram);
+      setApiBadge('api-status-rugcheck', c.rugcheck);
+      const rug = document.getElementById('rugcheck-api-url');
+      const walletsEl = document.getElementById('tracked-wallets');
+      const modeEl = document.getElementById('system-mode');
+      if (rug && settings.rugcheckApiUrl) rug.value = settings.rugcheckApiUrl;
+      if (walletsEl && Array.isArray(settings.trackedWallets)) walletsEl.value = settings.trackedWallets.map(w => typeof w === 'object' ? w.address : w).join('\n');
+      if (modeEl && settings.mode) modeEl.value = settings.mode;
+
+      const livePill = document.getElementById('live-status-pill');
+      if (livePill) {
+        if (settings.mode === 'live') {
+          livePill.innerHTML = '<div class="dot"></div> Live · &lt;3s delay';
+          livePill.style.color = 'var(--t1)';
+        } else {
+          livePill.innerHTML = '<div class="dot" style="background:var(--warn-t)"></div> Simulation';
+          livePill.style.color = 'var(--warn-t)';
+        }
+      }
+    }
+
+    let currentSettings = {};
+
+    async function loadApiSettings() {
+      if (!currentUser) return;
+      try {
+        currentSettings = await apiFetch('/api/settings');
+        updateApiStatus(currentSettings);
+        renderWalletsGrid();
+        renderPersonalWallets();
+        loadToastSettingsUI();
+      } catch (err) {
+        const msg = document.getElementById('api-settings-msg');
+        if (msg) msg.textContent = 'Gagal memuat setting API.';
+      }
+    }
+
+    // Load saved transactions from MongoDB on login
+    async function fetchRecentTx() {
+      try {
+        const data = await apiFetch('/api/transactions');
+        if (data && Array.isArray(data.transactions) && data.transactions.length > 0) {
+          allTx = data.transactions.map(tx => ({
+            age: tx.age || 'just now',
+            receivedAt: tx.receivedAt || Date.now(),
+            type: tx.type || 'Live Trade',
+            wallet: tx.wallet || 'Unknown',
+            addr: tx.addr || '',
+            token: tx.token || 'Unknown',
+            tokenAddress: tx.tokenAddress || '',
+            sol: tx.sol || '0',
+            mcap: tx.mcap || '-',
+            m5: Number(tx.m5 || 0),
+            pnl: Number(tx.pnl || 0),
+            convoy: tx.convoy || null
+          }));
+          filtered = allTx;
+          page = 1;
+          renderTable();
+        }
+      } catch (err) {
+        console.warn('[fetchRecentTx] Gagal memuat transaksi tersimpan:', err.message);
+      }
+    }
+
+    async function saveApiSettings() {
+      const msg = document.getElementById('api-settings-msg');
+      if (msg) msg.textContent = 'Menyimpan...';
+      const payload = {
+        trackedWallets: currentSettings.trackedWallets || [],
+        personalWallets: currentSettings.personalWallets || [],
+        mode: document.getElementById('system-mode').value
+      };
+      // Only include API keys if user typed something
+      ['helius-api-key', 'jupiter-api-key', 'telegram-bot-token', 'telegram-chat-id', 'rugcheck-api-url'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value.trim()) {
+          const key = id.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+          payload[key] = el.value.trim();
+        }
+      });
+      try {
+        const settings = await apiFetch('/api/settings', { method: 'POST', body: JSON.stringify(payload) });
+        currentSettings = settings;
+        // Clear only API key fields after save (security - don't persist in DOM)
+        ['helius-api-key', 'jupiter-api-key', 'telegram-bot-token'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        updateApiStatus(settings);
+        renderWalletsGrid();
+        renderPersonalWallets();
+        if (msg) msg.textContent = 'API setting tersimpan.';
+      } catch (err) {
+        if (msg) msg.textContent = err.message || 'Gagal menyimpan.';
+      }
+    }
+
+    async function testBackend() {
+      const msg = document.getElementById('api-settings-msg');
+      if (msg) msg.textContent = 'Testing...';
+      try {
+        const health = await apiFetch('/api/health');
+        if (msg) msg.textContent = `Backend OK · stream client: ${health.streamClients}`;
+      } catch (err) {
+        if (msg) msg.textContent = err.message || 'Backend tidak merespons.';
+      }
+    }
+
+    async function testLiveNotification() {
+      const msg = document.getElementById('api-settings-msg');
+      if (msg) msg.textContent = 'Sending test notification...';
+      try {
+        await apiFetch('/api/test-notification', { method: 'POST' });
+        if (msg) msg.textContent = 'Test notification sent to stream!';
+      } catch (err) {
+        if (msg) msg.textContent = 'Failed to send test notification.';
+      }
+    }
+
+    function setupApiSettingsForm() {
+      const form = document.getElementById('api-settings-form');
+      if (!form) return;
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        saveApiSettings();
+      });
+    }
+
+    function setupAddWalletForm() {
+      const form = document.getElementById('add-wallet-form');
+      if (!form) return;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('new-wallet-name').value;
+        const addr = document.getElementById('new-wallet-addr').value;
+        const type = document.getElementById('new-wallet-type').value;
+        if (!currentSettings.trackedWallets) currentSettings.trackedWallets = [];
+        currentSettings.trackedWallets.push({ name, address: addr, type });
+        try {
+          currentSettings = await apiFetch('/api/settings', { method: 'POST', body: JSON.stringify(currentSettings) });
+          document.getElementById('add-wallet-card').style.display = 'none';
+          form.reset();
+          renderWalletsGrid();
+        } catch (err) { alert('Gagal menambah wallet'); }
+      });
+    }
+
+    function renderWalletsGrid() {
+      const grid = document.querySelector('.wallet-grid');
+      if (!grid || !currentSettings.trackedWallets) return;
+      grid.innerHTML = currentSettings.trackedWallets.map((w, idx) => {
+        const isKOL = w.type === 'KOL';
+        const nameStr = w.name || 'Unknown';
+        const addrStr = w.address || '';
+        return `
+        <div class="wallet-card">
+          <div class="wc-top">
+            <div class="wc-avatar" style="background:var(--${isKOL ? 'accent' : 'pos'}-bg);color:var(--${isKOL ? 'accent' : 'pos'})">${nameStr.substring(0, 2).toUpperCase()}</div>
+            <div class="wc-meta">
+              <div class="wc-name">${nameStr}</div>
+              <div class="wc-addr">${addrStr.length > 8 ? addrStr.slice(0, 4) + '...' + addrStr.slice(-4) : addrStr}</div>
+            </div>
+            <span class="badge ${isKOL ? 'badge-blue' : ''}" ${!isKOL ? 'style="background:var(--pos-bg);color:var(--pos-t)"' : ''}>${w.type || 'Trader'}</span>
+          </div>
+          <div class="wc-stats" style="opacity:0.5"><div class="wc-stat"><div class="wc-sl">Stats</div><div class="wc-sv">No data</div></div></div>
+          <div class="wc-footer" style="margin-top:10px;justify-content:flex-end;border-top:1px solid var(--border);padding-top:10px">
+            <button class="btn btn-danger" style="padding:4px 8px;font-size:11px" onclick="deleteTrackedWallet(${idx})"><i class="ti ti-trash" style="font-size:12px"></i> Hapus</button>
+          </div>
+        </div>
+    `;
+      }).join('');
+    }
+
+    async function deleteTrackedWallet(index) {
+      if (!confirm('Yakin ingin menghapus wallet ini dari daftar track?')) return;
+      currentSettings.trackedWallets.splice(index, 1);
+      try {
+        currentSettings = await apiFetch('/api/settings', { method: 'POST', body: JSON.stringify(currentSettings) });
+        renderWalletsGrid();
+      } catch (err) {
+        alert('Gagal menghapus wallet');
+      }
+    }
+
+    function setupAddPersonalWalletForm() {
+      const form = document.getElementById('add-personal-wallet-form');
+      if (!form) return;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const addr = document.getElementById('new-personal-wallet-addr').value;
+        if (!currentSettings.personalWallets) currentSettings.personalWallets = [];
+        currentSettings.personalWallets.push(addr);
+        try {
+          currentSettings = await apiFetch('/api/settings', { method: 'POST', body: JSON.stringify(currentSettings) });
+          document.getElementById('add-personal-wallet-form').style.display = 'none';
+          form.reset();
+          renderPersonalWallets();
+        } catch (err) { alert('Gagal menambah personal wallet'); }
+      });
+    }
+
+    function renderPersonalWallets() {
+      const list = document.getElementById('personal-wallets-list');
+      const sidebarAddr = document.getElementById('sidebar-my-wallet-addr');
+      if (!list || !currentSettings.personalWallets) return;
+
+      if (currentSettings.personalWallets.length === 0) {
+        list.innerHTML = '<div style="font-size:12px;color:var(--t3);text-align:center;padding:10px 0">Belum ada wallet personal yang ditambahkan.</div>';
+        if (sidebarAddr) sidebarAddr.textContent = 'Belum diatur';
+        return;
+      }
+
+      const mainWallet = currentSettings.personalWallets[0];
+      if (sidebarAddr) {
+        sidebarAddr.textContent = mainWallet.length > 8 ? mainWallet.slice(0, 4) + '...' + mainWallet.slice(-4) : mainWallet;
+      }
+
+      list.innerHTML = currentSettings.personalWallets.map((w, idx) => {
+        return `
+      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface2);padding:8px 12px;border-radius:6px">
+        <div class="mono" style="font-size:12px">${w} ${idx === 0 ? '<span class="badge badge-green" style="margin-left:8px">Utama</span>' : ''}</div>
+        <button class="btn btn-danger" style="padding:4px 8px;font-size:11px" onclick="deletePersonalWallet(${idx})"><i class="ti ti-trash" style="font-size:12px"></i></button>
+      </div>
+    `;
+      }).join('');
+    }
+
+    async function deletePersonalWallet(index) {
+      if (!confirm('Hapus wallet ini dari portfolio personal?')) return;
+      currentSettings.personalWallets.splice(index, 1);
+      try {
+        currentSettings = await apiFetch('/api/settings', { method: 'POST', body: JSON.stringify(currentSettings) });
+        renderPersonalWallets();
+      } catch (err) {
+        alert('Gagal menghapus wallet');
+      }
+    }
+
+    renderTable();
+    setupAddWalletForm();
+    setupAddPersonalWalletForm();
+
+    function loadToastSettingsUI() {
+      const enabled = currentSettings.toastEnabled !== undefined ? currentSettings.toastEnabled : true;
+      const opacity = currentSettings.toastOpacity !== undefined ? currentSettings.toastOpacity : 1.0;
+
+      const chk = document.getElementById('setting-toast-enabled');
+      if (chk) chk.checked = enabled;
+
+      const slider = document.getElementById('setting-toast-opacity');
+      if (slider) slider.value = opacity;
+
+      const lbl = document.getElementById('setting-toast-opacity-val');
+      if (lbl) lbl.textContent = Math.round(opacity * 100) + '%';
+    }
+
+    async function saveToastSettings() {
+      const chk = document.getElementById('setting-toast-enabled');
+      const slider = document.getElementById('setting-toast-opacity');
+
+      if (!chk || !slider) return;
+      const opacityVal = parseFloat(slider.value);
+      const lbl = document.getElementById('setting-toast-opacity-val');
+      if (lbl) lbl.textContent = Math.round(opacityVal * 100) + '%';
+
+      currentSettings.toastEnabled = chk.checked;
+      currentSettings.toastOpacity = opacityVal;
+
+      try {
+        currentSettings = await apiFetch('/api/settings', { method: 'POST', body: JSON.stringify(currentSettings) });
+      } catch (e) {
+        console.warn('Gagal menyimpan toast settings');
+      }
+    }
+
+    // ============================================================
+    // ANALYZER LOGIC
+    // ============================================================
+    let analyzedWalletAddr = '';
+    function setupAnalyzer() {
+      const input = document.getElementById('az-wallet-input');
+      const btn = document.getElementById('az-start-btn');
+      if (!input || !btn) return;
+
+      const doAnalyze = async () => {
+        const addr = input.value.trim();
+        if (addr.length < 32) { alert('Alamat Solana tidak valid'); return; }
+        analyzedWalletAddr = addr;
+
+        document.getElementById('az-empty-state').style.display = 'none';
+        document.getElementById('az-content').style.display = 'grid';
+        document.getElementById('az-table-card').style.display = 'block';
+
+        try {
+          const data = await apiFetch('/api/analyze/' + addr);
+          document.getElementById('az-sol-bal').textContent = data.solBalance || '0.00';
+          document.getElementById('az-token-bal').textContent = data.tokenBalance || '0';
+          document.getElementById('az-tbuy').textContent = data.tradesBuy || '0';
+          document.getElementById('az-tsell').textContent = data.tradesSell || '0';
+          document.getElementById('az-wr').textContent = (data.winRate || 0) + '%';
+          document.getElementById('az-rpnl').textContent = (data.realizedPnl >= 0 ? '+' : '') + '$' + data.realizedPnl;
+          document.getElementById('az-rpnl').className = data.realizedPnl >= 0 ? 'pos' : 'neg';
+          document.getElementById('az-upnl').textContent = (data.unrealizedPnl >= 0 ? '+' : '') + '$' + data.unrealizedPnl;
+          document.getElementById('az-pnl-val').textContent = (data.realizedPnl >= 0 ? '+' : '') + '$' + (data.realizedPnl / 1000).toFixed(2) + 'K';
+          document.getElementById('az-pnl-val').className = data.realizedPnl >= 0 ? 'pos' : 'neg';
+          document.getElementById('az-pnl-pct').textContent = (data.realizedPnl >= 0 ? '+' : '') + ((data.realizedPnl / 500)).toFixed(3) + '%';
+          document.getElementById('az-pnl-pct').className = data.realizedPnl >= 0 ? 'pos' : 'neg';
+          document.getElementById('az-pnl-pct').className = data.realizedPnl >= 0 ? 'pos' : 'neg';
+        } catch (e) {
+          console.warn('API Analyze error, using mock data');
+        }
+
+        generateAzPositions();
+        generateAzPnl();
+      };
+
+      input.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') doAnalyze();
+      });
+
+      btn.addEventListener('click', doAnalyze);
+    }
+
+    function trackAnalyzedWallet() {
+      if (!analyzedWalletAddr) { alert('Silakan cari dan analisa wallet terlebih dahulu.'); return; }
+      if (!currentSettings.trackedWallets) currentSettings.trackedWallets = [];
+      const exists = currentSettings.trackedWallets.find(w => w.address === analyzedWalletAddr);
+      if (exists) { alert('Wallet sudah ada di daftar track.'); return; }
+
+      currentSettings.trackedWallets.push({ name: 'Tracked_' + analyzedWalletAddr.substring(0, 4), address: analyzedWalletAddr, type: 'Trader' });
+      apiFetch('/api/settings', { method: 'POST', body: JSON.stringify(currentSettings) })
+        .then(() => { alert('Wallet berhasil ditambahkan ke pantauan!'); renderWalletsGrid(); })
+        .catch(() => alert('Gagal menambahkan wallet.'));
+    }
+
+    setupAnalyzer();
+
+    function switchAzTab(tabId, el) {
+      document.getElementById('az-tab-activity').style.display = 'none';
+      document.getElementById('az-tab-positions').style.display = 'none';
+      document.getElementById('az-tab-pnl').style.display = 'none';
+
+      const tabs = el.parentElement.querySelectorAll('.tab-btn');
+      tabs.forEach(t => t.classList.remove('active'));
+
+      document.getElementById('az-tab-' + tabId).style.display = 'block';
+      el.classList.add('active');
+    }
+
+    function generateAzPositions() {
+      const tokens = [
+        { name: 'USDC', sub: 'USDC', bal: '$2.08K', balSub: '2.08K', inv: '-- / --', bs: '0 / 0', r: '--', ur: '--', urPct: '', tp: '--', mcap: '$1', color: '#3b82f6' },
+        { name: 'PYCURE', sub: 'Phytocure', bal: '$536', balSub: '28M (2.8%)', inv: '$490 / $0', bs: '3 / 0', r: '$0  0%', ur: '+$45.1', urPct: '+9.2%', tp: '+$45.1', mcap: '$19.1K', color: '#10b981' },
+        { name: 'OPAQUE', sub: 'Opaque Privacy', bal: '$839', balSub: '18.7M (1.87%)', inv: '$883 / $0', bs: '9 / 0', r: '$0  0%', ur: '-$43.7', urPct: '-4.95%', tp: '-$43.7', mcap: '$44.9K', color: '#3b82f6' },
+        { name: 'GFC', sub: 'German Foundation Coin', bal: '$0', balSub: '13.5M (1.35%)', inv: '$97.3 / $0', bs: '1 / 0', r: '$0  0%', ur: '-$97.3', urPct: '-100%', tp: '-$97.3', mcap: '-', color: '#f59e0b' },
+        { name: 'M32', sub: 'MPP32', bal: '$5.72K', balSub: '12.1M (1.21%)', inv: '$2.96K / $0', bs: '5 / 0', r: '$0  0%', ur: '+$2.76K', urPct: '+93.1%', tp: '+$2.76K', mcap: '$470K', color: '#f59e0b' },
+        { name: 'oGNOME', sub: 'OpenGenome', bal: '$1.86K', balSub: '13.5M (1.35%)', inv: '$591 / $0', bs: '3 / 0', r: '$0  0%', ur: '+$1.27K', urPct: '+215%', tp: '+$1.27K', mcap: '$137K', color: '#84cc16' }
+      ];
+
+      const tbody = document.getElementById('az-tbody-positions');
+      if (!tbody) return;
+
+      tbody.innerHTML = tokens.map(t => {
+        const isPos = t.urPct.startsWith('+');
+        const isNeg = t.urPct.startsWith('-');
+        const urClass = isPos ? 'pos' : (isNeg ? 'neg' : 'muted');
+        const urTag = t.urPct ? `<span class="badge ${isPos ? 'badge-green' : 'badge-red'}" style="margin-left:6px">${t.urPct}</span>` : '';
+
+        return `
+      <tr>
+        <td>
+          <div class="token-wrap">
+            <div class="token-icon" style="color:${t.color};border-color:${t.color}40;background:${t.color}10">${t.name.charAt(0)}</div>
+            <div class="token-info">
+              <span class="token-name">${t.name} <i class="ti ti-copy" style="font-size:10px;color:var(--t3);cursor:pointer"></i></span>
+              <span class="token-sub">${t.sub}</span>
+            </div>
+          </div>
+        </td>
+        <td><div style="font-weight:600;font-size:12px">${t.bal}</div><div class="token-sub">${t.balSub}</div></td>
+        <td><div style="font-weight:500;font-size:12px">${t.inv}</div></td>
+        <td><div style="font-weight:500;font-size:12px"><span class="pnl-bar" style="background:${t.bs !== '0 / 0' ? '#10b981' : 'var(--border)'}"></span>${t.bs}</div></td>
+        <td><div style="font-weight:500;font-size:12px" class="muted">${t.r}</div></td>
+        <td><div style="font-weight:500;font-size:12px" class="${urClass}">${t.ur} ${urTag}</div></td>
+        <td><div style="font-weight:500;font-size:12px" class="${urClass}">${t.tp} ${urTag}</div></td>
+        <td><div style="font-weight:500;font-size:12px">${t.mcap}</div></td>
+      </tr>
+    `;
+      }).join('');
+
+      document.getElementById('az-pos-count').textContent = tokens.length;
+    }
+
+    function generateAzPnl() {
+      const tokens = [
+        { name: 'FLIPRR', sub: 'Fliprr', inv: '$294', invSub: '13.1M FLIPRR', sold: '$247', soldSub: '13.1M FLIPRR', pnl: '-$46.8', pnlPct: '-15.94%', bs: '3 / 1', color: '#f97316' },
+        { name: 'COMPASS', sub: 'CompassTerminal', inv: '$687', invSub: '22.5M COMPASS', sold: '$325', soldSub: '22.5M COMPASS', pnl: '-$363', pnlPct: '-52.76%', bs: '3 / 1', color: '#3b82f6' },
+        { name: 'VEIL', sub: 'VEIL', inv: '$589', invSub: '23M VEIL', sold: '$288', soldSub: '23M VEIL', pnl: '-$301', pnlPct: '-51.07%', bs: '4 / 1', color: '#d4d4d8' },
+        { name: 'Agenthub', sub: 'Agenthub', inv: '$236', invSub: '11.7M Agenthub', sold: '$239', soldSub: '11.7M Agenthub', pnl: '+$2.33', pnlPct: '+0.9841%', bs: '1 / 2', color: '#f59e0b' },
+        { name: 'Huboly', sub: 'Huboly', inv: '$196', invSub: '46.1M Huboly', sold: '$209', soldSub: '46.1M Huboly', pnl: '+$12.9', pnlPct: '+6.616%', bs: '2 / 2', color: '#ef4444' }
+      ];
+
+      const tbody = document.getElementById('az-tbody-pnl');
+      if (!tbody) return;
+
+      tbody.innerHTML = tokens.map(t => {
+        const isPos = t.pnlPct.startsWith('+');
+        const pnlClass = isPos ? 'pos' : 'neg';
+        const pnlTag = `<span class="badge ${isPos ? 'badge-green' : 'badge-red'}" style="margin-left:6px">${t.pnlPct}</span>`;
+
+        return `
+      <tr>
+        <td>
+          <div class="token-wrap">
+            <div class="token-icon" style="color:${t.color};border-color:${t.color}40;background:${t.color}10">${t.name.charAt(0)}</div>
+            <div class="token-info">
+              <span class="token-name">${t.name} <i class="ti ti-copy" style="font-size:10px;color:var(--t3);cursor:pointer"></i></span>
+              <span class="token-sub">${t.sub}</span>
+            </div>
+          </div>
+        </td>
+        <td><div style="font-weight:600;font-size:12px;color:var(--pos)">${t.inv}</div><div class="token-sub">${t.invSub}</div></td>
+        <td><div style="font-weight:600;font-size:12px;color:var(--neg)">${t.sold}</div><div class="token-sub">${t.soldSub}</div></td>
+        <td><div style="font-weight:500;font-size:12px" class="${pnlClass}">${t.pnl} ${pnlTag}</div></td>
+        <td><div style="font-weight:500;font-size:12px"><span class="pnl-bar" style="background:${t.bs.endsWith('0') ? '#ef4444' : '#10b981'}"></span>${t.bs}</div></td>
+      </tr>
+    `;
+      }).join('');
+    }
+
+    // ============================================================
+    // SOUND NOTIFICATION SYSTEM — Web Audio API (no external files)
+    // ============================================================
+
+    let audioCtx = null;
+    let soundEnabled = true;
+    let masterVolume = 0.4;
+    const soundTypeEnabled = {
+      'First buy': true,
+      'Buy more': true,
+      'Sell all': true,
+      'Partial sell': true,
+      'Convoy': true,
+    };
+    const soundPresets = {
+      'First buy': 'rise',
+      'Buy more': 'step',
+      'Sell all': 'fall',
+      'Partial sell': 'dip',
+      'Convoy': 'pulse',
+    };
+
+    // Lazy-init AudioContext (browser requires user gesture first)
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    // Core: play a single tone
+    // type: 'sine' | 'square' | 'triangle' | 'sawtooth'
+    function playTone(freq, duration, startTime, type = 'sine', gainVal = 0.5, fadeOut = true) {
+      const ctx = getCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      const vol = gainVal * masterVolume;
+      gain.gain.setValueAtTime(vol, startTime);
+      if (fadeOut) {
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      }
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    // ---- SOUND DEFINITIONS ----
+
+    function playPulse(now, freq = 980, repeats = 2, wave = 'square') {
+      Array.from({ length: repeats }).forEach((_, i) => {
+        playTone(freq, 0.07, now + i * 0.12, wave, 0.28, true);
+      });
+    }
+
+    // First buy: default nada naik terang untuk sinyal entry baru.
+    function soundFirstBuy() {
+      if (!soundEnabled) return;
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const preset = soundPresets['First buy'];
+      if (preset === 'ping') {
+        playTone(1046.5, 0.18, now, 'sine', 0.48);
+        playTone(1318.5, 0.12, now + 0.1, 'sine', 0.34);
+        return;
+      }
+      if (preset === 'pulse') {
+        playPulse(now, 1174.66, 3, 'square');
+        return;
+      }
+      playTone(523.25, 0.12, now, 'sine', 0.55);
+      playTone(783.99, 0.18, now + 0.1, 'sine', 0.65);
+      playTone(1046.5, 0.22, now + 0.2, 'sine', 0.5);
+    }
+
+    // Buy more: lebih pendek dari first buy, tetap bernuansa positif.
+    function soundBuyMore() {
+      if (!soundEnabled) return;
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const preset = soundPresets['Buy more'];
+      if (preset === 'ping') {
+        playTone(880.0, 0.14, now, 'triangle', 0.4);
+        return;
+      }
+      if (preset === 'pulse') {
+        playPulse(now, 880.0, 2, 'square');
+        return;
+      }
+      playTone(659.25, 0.1, now, 'sine', 0.45);
+      playTone(880.0, 0.18, now + 0.09, 'sine', 0.5);
+    }
+
+    // Sell all: nada turun untuk sinyal keluar penuh.
+    function soundSellAll() {
+      if (!soundEnabled) return;
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const preset = soundPresets['Sell all'];
+      if (preset === 'drop') {
+        playTone(987.77, 0.08, now, 'sawtooth', 0.32);
+        playTone(493.88, 0.24, now + 0.08, 'triangle', 0.44);
+        return;
+      }
+      if (preset === 'pulse') {
+        playPulse(now, 392.0, 3, 'triangle');
+        return;
+      }
+      playTone(880.0, 0.15, now, 'triangle', 0.5);
+      playTone(587.33, 0.18, now + 0.13, 'triangle', 0.55);
+      playTone(392.0, 0.25, now + 0.26, 'triangle', 0.45);
+    }
+
+    // Partial sell: lebih pendek dan netral agar berbeda dari sell penuh.
+    function soundPartialSell() {
+      if (!soundEnabled) return;
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      const preset = soundPresets['Partial sell'];
+      if (preset === 'tick') {
+        playTone(698.46, 0.06, now, 'square', 0.24);
+        playTone(659.25, 0.08, now + 0.07, 'square', 0.2);
+        return;
+      }
+      if (preset === 'pulse') {
+        playPulse(now, 698.46, 2, 'triangle');
+        return;
+      }
+      playTone(698.46, 0.08, now, 'sine', 0.4);
+      playTone(659.25, 0.18, now + 0.07, 'sine', 0.35);
+    }
+
+    // Convoy: 3x pulse cepat untuk banyak wallet masuk bersamaan.
+    function soundConvoy() {
+      if (!soundEnabled) return;
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      [0, 0.13, 0.26].forEach(offset => {
+        playTone(1174.66, 0.08, now + offset, 'square', 0.3, true); // D6 pulse
+      });
+      // Resolusi setelah pulse
+      playTone(1046.5, 0.22, now + 0.42, 'sine', 0.4);
+    }
+
+    // Map type -> sound function
+    const soundMap = {
+      'First buy': soundFirstBuy,
+      'Buy more': soundBuyMore,
+      'Sell all': soundSellAll,
+      'Partial sell': soundPartialSell,
+      'Convoy': soundConvoy,
+    };
+
+    function triggerSound(type) {
+      if (!soundEnabled || soundTypeEnabled[type] === false) return;
+      const fn = soundMap[type];
+      if (fn) fn();
+    }
+
+    // ============================================================
+    // SOUND CONTROL UI — inject ke navbar
+    // ============================================================
+
+    function buildSoundUI() {
+      const navR = document.querySelector('.nav-r');
+      if (!navR) return;
+
+      const wrap = document.createElement('div');
+      wrap.id = 'sound-wrap';
+      wrap.style.cssText = 'display:flex;align-items:center;gap:6px;';
+      wrap.innerHTML = `
+    <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Toggle notifikasi suara" style="gap:5px;min-width:80px;justify-content:center">
+      <i class="ti ti-volume" id="sound-icon" style="font-size:14px"></i>
+      <span id="sound-label" style="font-size:11px">Sound</span>
+    </button>
+    <input type="range" id="vol-slider" min="0" max="100" value="40" title="Volume"
+      style="width:64px;height:3px;accent-color:var(--accent);cursor:pointer"
+      oninput="setVolume(this.value)">
+  `;
+      navR.insertBefore(wrap, navR.firstChild);
+      updateSoundUI();
+    }
+
+    function toggleSound() {
+      setSoundEnabled(!soundEnabled, true);
+    }
+
+    function setSoundEnabled(enabled, playTest = false) {
+      soundEnabled = enabled;
+      updateSoundUI();
+      if (soundEnabled && playTest) soundFirstBuy();
+    }
+
+    function updateSoundUI() {
+      updateSoundIcon();
+      const lbl = document.getElementById('sound-label');
+      if (lbl) lbl.textContent = soundEnabled ? 'Sound' : 'Muted';
+      const enabled = document.getElementById('sound-enabled');
+      if (enabled) enabled.checked = soundEnabled;
+    }
+
+    function updateSoundIcon() {
+      const icon = document.getElementById('sound-icon');
+      if (!icon) return;
+      if (!soundEnabled || masterVolume === 0) icon.className = 'ti ti-volume-off';
+      else if (masterVolume < 0.4) icon.className = 'ti ti-volume-2';
+      else icon.className = 'ti ti-volume';
+    }
+
+    function setVolume(v) {
+      masterVolume = v / 100;
+      const navSlider = document.getElementById('vol-slider');
+      const settingsSlider = document.getElementById('sound-volume');
+      const pct = document.getElementById('sound-volume-pct');
+      if (navSlider) navSlider.value = v;
+      if (settingsSlider) settingsSlider.value = v;
+      if (pct) pct.textContent = v + '%';
+      updateSoundIcon();
+    }
+
+    function setSoundTypeEnabled(type, enabled) {
+      soundTypeEnabled[type] = enabled;
+    }
+
+    function setSoundPreset(type, preset) {
+      soundPresets[type] = preset;
+      triggerSound(type);
+    }
+
+    // ============================================================
+    // LIVE FEED SIMULATOR — inject transaksi baru tiap ~8 detik
+    // (di production ini diganti WebSocket dari Helius)
+    // ============================================================
+
+    const liveTypes = ['First buy', 'Buy more', 'Sell all', 'Partial sell'];
+    const liveWallets = ['ansem.sol', 'Sol_Sniper_7', 'AlphaDegen', 'Trader_0x91', 'MoonBag Pro'];
+    const liveTokens = ['$BONK', '$WIF', '$DOGE3', '$MOON7', '$POPCAT', '$NYAN', '$BOME'];
+
+    let toastQueue = [];
+    function showToast(type, wallet, token, sol) {
+      if (currentSettings && currentSettings.toastEnabled === false) return;
+
+      const isPositive = ['First buy', 'Buy more'].includes(type);
+      const icons = {
+        'First buy': 'ti-trending-up',
+        'Buy more': 'ti-plus',
+        'Sell all': 'ti-trending-down',
+        'Partial sell': 'ti-minus',
+      };
+      const colors = {
+        'First buy': 'var(--pos)',
+        'Buy more': 'var(--pos)',
+        'Sell all': 'var(--neg)',
+        'Partial sell': 'var(--warn-t)',
+      };
+
+      const opacity = currentSettings && currentSettings.toastOpacity !== undefined ? currentSettings.toastOpacity : 1.0;
+
+      const toast = document.createElement('div');
+      toast.style.cssText = `
+    position:fixed;bottom:${20 + toastQueue.length * 72}px;right:20px;z-index:9999;
+    background:var(--surface);border:1px solid var(--border);border-left:3px solid ${colors[type]};
+    border-radius:10px;padding:10px 14px;min-width:240px;max-width:300px;
+    box-shadow:0 4px 16px rgba(0,0,0,.12);
+    display:flex;align-items:flex-start;gap:10px;
+    animation:slideIn .2s ease;
+    opacity:${opacity};
+  `;
+
+      toast.innerHTML = `
+    <i class="ti ${icons[type]}" style="font-size:16px;color:${colors[type]};margin-top:1px;flex-shrink:0"></i>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;font-weight:500;color:var(--t1)">${wallet}</div>
+      <div style="font-size:11px;color:var(--t2)">${type} · ${token} · ${sol} SOL</div>
+    </div>
+    <span style="font-size:10px;color:var(--t3);flex-shrink:0;margin-top:1px">now</span>
+  `;
+
+      if (!document.getElementById('toast-style')) {
+        const s = document.createElement('style');
+        s.id = 'toast-style';
+        s.textContent = `@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+    @keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(120%);opacity:0}}`;
+        document.head.appendChild(s);
+      }
+
+      document.body.appendChild(toast);
+      toastQueue.push(toast);
+
+      setTimeout(() => {
+        toast.style.animation = 'slideOut .2s ease forwards';
+        setTimeout(() => {
+          toast.remove();
+          toastQueue = toastQueue.filter(t => t !== toast);
+          // reposition remaining
+          toastQueue.forEach((t, i) => { t.style.bottom = (20 + i * 72) + 'px'; });
+        }, 200);
+      }, 4000);
+    }
+
+    function handleIncomingTx(tx) {
+      const type = tx.type || 'First buy';
+      const wallet = tx.wallet || 'Unknown wallet';
+      const token = tx.token || '$TOKEN';
+      const sol = Number(tx.sol || 0).toFixed(2);
+      triggerSound(tx.convoy ? 'Convoy' : type);
+      showToast(type, wallet, token, sol);
+
+      const newTx = {
+        age: tx.age || 'just now',
+        receivedAt: tx.receivedAt || Date.now(),
+        type,
+        wallet,
+        addr: tx.addr || 'Live...feed',
+        token,
+        tokenAddress: tx.tokenAddress || '',
+        sol,
+        mcap: tx.mcap || '-',
+        m5: Number(tx.m5 || 0),
+        pnl: Number(tx.pnl || 0),
+        convoy: tx.convoy || null
+      };
+      allTx.unshift(newTx);
+      if (allTx.length > 80) allTx.pop();
+      filtered = allTx;
+      page = 1;
+      renderTable();
+    }
+
+    function simulateLiveTx() {
+      // Sesekali convoy
+      const isConvoy = Math.random() < 0.15;
+      const type = liveTypes[Math.floor(Math.random() * liveTypes.length)];
+      const wallet = liveWallets[Math.floor(Math.random() * liveWallets.length)];
+      const token = liveTokens[Math.floor(Math.random() * liveTokens.length)];
+      const sol = (Math.random() * 3 + 0.1).toFixed(2);
+
+      handleIncomingTx({
+        age: 'just now',
+        type,
+        wallet: isConvoy ? '3 wallets (convoy)' : wallet,
+        addr: 'Live...feed',
+        token, sol, mcap: '—',
+        m5: parseFloat((Math.random() * 8 - 2).toFixed(1)),
+        pnl: parseFloat((Math.random() * 60).toFixed(1)),
+        convoy: isConvoy ? '3 wallets' : null
+      });
+    }
+
+    // ── FIX: Auto-reconnect SSE dengan exponential backoff ──
+    let _sseRetryTimer = null;
+    let _sseRetryDelay = 2000; // mulai 2 detik, max 30 detik
+
+    function connectTransactionStream() {
+      if (txStream || !currentUser) return;
+      if (_sseRetryTimer) { clearTimeout(_sseRetryTimer); _sseRetryTimer = null; }
+
+      txStream = new EventSource('/api/stream');
+
+      txStream.addEventListener('ready', (e) => {
+        _sseRetryDelay = 2000; // reset delay saat berhasil konek
+        try {
+          const d = JSON.parse(e.data);
+          // Update badge mode (live/simulation) jika ada di halaman
+          const modeEl = document.getElementById('mode-badge');
+          if (modeEl) modeEl.textContent = d.mode === 'live' ? 'Live' : 'Simulation';
+        } catch {}
+      });
+
+      txStream.addEventListener('transaction', event => {
+        try { handleIncomingTx(JSON.parse(event.data)); } catch (e) { }
+      });
+
+      // Update mcap di tabel jika server kirim data tambahan
+      txStream.addEventListener('mcap_update', event => {
+        try {
+          const d = JSON.parse(event.data); // { id, mcap }
+          const cell = document.querySelector(`[data-txid="${d.id}"] .mcap-cell`);
+          if (cell && d.mcap) cell.textContent = d.mcap;
+        } catch {}
+      });
+
+      // Reconnect otomatis saat error/disconnect
+      txStream.onerror = () => {
+        disconnectTransactionStream(false); // false = jangan cancel retry
+        _sseRetryTimer = setTimeout(() => {
+          _sseRetryDelay = Math.min(_sseRetryDelay * 2, 30000);
+          connectTransactionStream();
+        }, _sseRetryDelay);
+      };
+    }
+
+    function disconnectTransactionStream(cancelRetry = true) {
+      if (cancelRetry && _sseRetryTimer) {
+        clearTimeout(_sseRetryTimer);
+        _sseRetryTimer = null;
+      }
+      if (txStream) {
+        txStream.close();
+        txStream = null;
+      }
+    }
+
+    // Fallback mock feed — dinonaktifkan, backend yang push via SSE.
+    // AudioContext diinit saat user pertama click (browser policy).
+    let simStarted = false;
+    document.body.addEventListener('click', () => {
+      if (!simStarted) {
+        simStarted = true;
+        getCtx(); // init AudioContext supaya sound siap
+      }
+    }, { once: true });
+
+    setupApiSettingsForm();
+    setupAuth();
+    buildSoundUI();
+
+    function formatAge(tx) {
+      if (!tx.receivedAt) return tx.age || 'just now';
+      const sec = Math.floor((Date.now() - tx.receivedAt) / 1000);
+      if (sec < 60) return sec + 's';
+      const min = Math.floor(sec / 60);
+      if (min < 60) return min + 'm';
+      const hr = Math.floor(min / 60);
+      const remMin = min % 60;
+      return remMin > 0 ? hr + 'h' + remMin + 'm' : hr + 'h';
+    }
+
+    // Live age ticker — refresh table cells every 10s
+    setInterval(() => {
+      document.querySelectorAll('[data-recv]').forEach(el => {
+        const recv = Number(el.dataset.recv);
+        if (!recv) return;
+        const sec = Math.floor((Date.now() - recv) / 1000);
+        let label;
+        if (sec < 60) label = sec + 's';
+        else {
+          const m = Math.floor(sec / 60);
+          const h = Math.floor(m / 60);
+          label = h > 0 ? (h + 'h' + (m % 60 > 0 ? m % 60 + 'm' : '')) : m + 'm';
+        }
+        el.textContent = label;
+      });
+    }, 10000);
+
+    async function updateSolPrice() {
+      try {
+        const data = await apiFetch('/api/sol-price');
+        if (!data || !data.price) return;
+        const valEl = document.getElementById('sol-price-val');
+        const chgEl = document.getElementById('sol-price-change');
+        if (valEl) valEl.textContent = '$' + data.price.toFixed(2);
+        if (chgEl) {
+          const sign = data.change >= 0 ? '+' : '';
+          chgEl.textContent = sign + data.change.toFixed(2) + '%';
+          chgEl.className = data.change >= 0 ? 'pos' : 'neg';
+          chgEl.style.fontSize = '11px';
+        }
+      } catch (e) {}
+    }
+    updateSolPrice();
+    setInterval(updateSolPrice, 60000);
+  </script>
+</body>
+
+</html>
